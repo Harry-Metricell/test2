@@ -14,6 +14,19 @@ The importer writes `tickets/<KEY>/qa-cycle.json`, archives the entire previous 
 
 Setup: the importer requires the existing Jira account/token to have permission to read each TEST2 issue's changelog. No new credential or Jira write permission is needed. An unavailable or incomplete search/changelog fails the import without committing partial source data. Changed issues fetch complete changelog pages; unchanged issues reuse the last complete history. Only the configured Jira project is read. Existing historical output stays intact, including during Done/archive/reopen.
 
+### Preview a QA report link for Jira
+
+Jira stays read-only. From the full TEST2 checkout, fetch the current GitHub snapshot and supply the access-controlled URL for the verified report or its evidence page:
+
+```powershell
+git fetch origin main
+npm run jira:preview -- TEST2-87 https://your-private-report-host.example/qa/TEST2-87
+```
+
+The command reads committed artifacts from `origin/main`. It makes no Jira HTTP calls and needs no Jira credentials. It previews one remote link on the TEST2 issue only when the imported status is in testing, the published cycle and latest evidence review agree, no QA handoff is pending, and the reviewed PDF is present. An ineligible preview prints the reason. Supply an existing private link with the intended readership and no query or fragment. The preview does not upload a report or verify the destination's access policy.
+
+The stable Jira remote-link `globalId` keeps one report link per issue across retests. A separate publication key identifies the exact cycle, review, PDF and destination for replay checks. If Jira writes are explicitly approved later, the sender must re-read the live Jira issue, fetch the current GitHub snapshot, confirm the preview still matches, then read back the remote link after writing. A delivery failure should retry delivery only. Keep guide publication as a separate receipt and leave Jira transitions under human control.
+
 ### Human-requested recheck
 
 Automatic retries remain limited to transient problems. An explicitly authorised human recheck may use the remaining second attempt even after a reviewed blocker or product finding. Record `tickets/<KEY>/retry-request.json` with schema `v4-qa-retry-request.v1`, the exact `ticket` and current `cycleId`, unique `requestId`, UTC `requestedAt`, `authorizedBy: "human"`, the user's `reason`, `afterAttempt: 1` and `targetAttempt: 2`. Only create this record after direct human authorisation; workers and the coordinator must not grant themselves retries. Status Bundler validates the request against published history, a completed review/report, verified criteria and Jira READY FOR TESTING. Legacy requests without cycleId apply only to cycle-001. The request remains as an audit record and becomes inert after attempt two. It never deletes reports, resets counters, bypasses Jira or allows a third attempt.
