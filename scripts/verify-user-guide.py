@@ -15,7 +15,7 @@ from docx import Document
 from PIL import Image
 from pypdf import PdfReader
 from docx.oxml.ns import qn
-from guide_figures import CAPTION, LOCAL, PREFIX, captions, figure_key
+from guide_figures import CAPTION, LOCAL, PREFIX, _text, captions, figure_key
 
 
 REPORT_VERIFIER_PATH = Path(__file__).with_name("verify-report-pdf.py")
@@ -25,20 +25,30 @@ REPORT_VERIFIER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(REPORT_VERIFIER)
 
 
-def private_figure_pages(document, marker, update, pages):
-    def visible(node):
-        return "".join(text.text or "" for text in node.iter(qn("w:t")))
+def require_yellow(paragraph):
+    for run in paragraph.iter(qn("w:r")):
+        if _text(run).strip():
+            highlight = run.find(f"{qn('w:rPr')}/{qn('w:highlight')}")
+            if highlight is None or highlight.get(qn("w:val")) != "yellow":
+                raise ValueError("Private guide update text must be highlighted in yellow")
 
+
+def private_figure_pages(document, marker, update, pages, expected_images):
     receipt = next(paragraph._p for paragraph in document.paragraphs if paragraph.text == marker)
     current = receipt.getprevious()
-    labels = []
-    for expected_caption in reversed(update["screenshotCaptions"]):
+    figures = []
+    for expected_caption, image in reversed(list(zip(update["screenshotCaptions"], expected_images, strict=True))):
         if current is None:
             raise ValueError("Private update receipt is missing its screenshot")
-        label, = (visible(p) for p in captions(current))
+        caption, = captions(current)
+        label = _text(caption)
         if label.split(". ", 1)[-1] != expected_caption.strip():
             raise ValueError("Private update has an unexpected figure caption")
-        labels.append(" ".join(label.split()))
+        key = figure_key(caption)
+        if not key:
+            raise ValueError("Private update figure has no bookmark")
+        figures.append((key, label.split(". ", 1)[0], " ".join(label.split())))
+        require_yellow(caption)
         if current.tag == qn("w:p"):
             current = current.getprevious()
             if current is None or len(list(current.iter(qn("w:drawing")))) != 1:
@@ -47,9 +57,31 @@ def private_figure_pages(document, marker, update, pages):
             raise ValueError("Private guide figure has an unsupported layout")
         if next(current.iter(qn("a:srcRect")), None) is not None:
             raise ValueError("Private guide screenshots must be shown in full")
+        blips = list(current.iter(qn("a:blip")))
+        image_part = document.part.related_parts.get(blips[0].get(qn("r:embed"))) if len(blips) == 1 else None
+        if image_part is None or hashlib.sha256(image_part.blob).hexdigest() != image["sourceSha256"]:
+            raise ValueError(f"Private guide caption points to the wrong screenshot: {label}")
         current = current.getprevious()
+
+    figures.reverse()
+    instructions = [f"{i}. {step}" for i, step in enumerate(update["steps"], 1)] + [note.strip() for note in update.get("notes", [])]
+    for instruction in reversed(instructions):
+        if current is None or current.tag != qn("w:p"):
+            raise ValueError("Private guide is missing an instruction next to its figures")
+        indices = [int(match[1]) - 1 for match in LOCAL.finditer(instruction)]
+        if any(index >= len(figures) for index in indices):
+            raise ValueError("Private guide instruction references an unknown figure")
+        links = [link.get(qn("w:anchor")) for link in current.iter(qn("w:hyperlink"))]
+        if links != [figures[index][0] for index in indices]:
+            raise ValueError("Private guide instruction has a missing or incorrect figure link")
+        wording = LOCAL.sub(lambda match: figures[int(match[1]) - 1][1], instruction)
+        if _text(current) != wording:
+            raise ValueError("Private guide instruction differs from the approved wording or order")
+        require_yellow(current)
+        current = current.getprevious()
+
     for sibling in receipt.itersiblings(preceding=True):
-        wording = visible(sibling)
+        wording = _text(sibling)
         if wording.startswith("[[GUIDE_SECTION_"):
             if wording != f"[[GUIDE_SECTION_BEGIN:{update['sectionId']}]]":
                 raise ValueError("Private update is outside its selected section")
@@ -57,7 +89,7 @@ def private_figure_pages(document, marker, update, pages):
     else:
         raise ValueError("Private update has no section marker")
     matching = []
-    for label in reversed(labels):
+    for _, _, label in figures:
         matches = {i for i, page in enumerate(pages, 1) if label in page}
         if len(matches) != 1:
             raise ValueError("Private update figure caption is missing or ambiguous in the PDF")
@@ -141,7 +173,9 @@ def verify(docx_path: Path, pdf_path: Path, update_path: Path, evidence_root: Pa
     if any(not contains(' '.join(note.split()), pdf_text) for note in notes):
         raise ValueError('rendered guide PDF omitted an approved supporting note')
     if private_marker:
-        figure_pages = private_figure_pages(document, marker, update, pages)
+        if any(not contains(' '.join(step.split()), pdf_text) for step in update["steps"]):
+            raise ValueError("rendered guide PDF omitted an approved instruction")
+        figure_pages = private_figure_pages(document, marker, update, pages, expected)
         for item, page in zip(expected, figure_pages, strict=True):
             item["captionPage"] = page
         observed = REPORT_VERIFIER.pdf_images(pdf_path, set(figure_pages))
