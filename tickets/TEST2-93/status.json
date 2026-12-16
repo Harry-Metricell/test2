@@ -12,5 +12,16 @@
   "blockedStage": null,
   "qaOutcome": "Passed",
   "nextAction": "QA review complete",
-  "updatedAt": "2026-11-19T13:27:41.252Z"
+  "updatedAt": "2026-11-19T13:27:41.252Z",
+  "guideImpact": {
+    "schema": "v4-user-guide-impact.v1",
+    "ticket": "TEST2-93",
+    "cycleId": "cycle-003",
+    "handoffId": "handoff-TEST2-93-cycle-003-guide-impact",
+    "handoffVersion": "TEST2-93:cycle-003:guide_impact_assessment:2",
+    "decision": "update_required",
+    "affectedSection": "Private guide",
+    "reason": "Private guide impact assessed",
+    "assessedAt": "2026-12-16T13:41:53.112Z"
+  }
 }
