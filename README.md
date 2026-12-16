@@ -20,7 +20,7 @@ Jira stays read-only. From the full TEST2 checkout, fetch the current GitHub sna
 
 ```powershell
 git fetch origin main
-npm run jira:preview -- TEST2-87 https://your-private-report-host.example/qa/TEST2-87
+& "$env:LOCALAPPDATA\TEST2\node\node.exe" .\scripts\jira-report-preview.mjs TEST2-87 https://your-private-report-host.example/qa/TEST2-87
 ```
 
 The command reads committed artifacts from `origin/main`. It makes no Jira HTTP calls and needs no Jira credentials. It previews one remote link on the TEST2 issue only when the imported status is in testing, the published cycle and latest evidence review agree, no QA handoff is pending, and the reviewed PDF is present. An ineligible preview prints the reason. Supply an existing private link with the intended readership and no query or fragment. The preview does not upload a report or verify the destination's access policy.

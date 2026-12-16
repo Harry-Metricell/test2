@@ -80,7 +80,7 @@ export function previewJiraReport(key, url, commit, read) {
 
 function run(args) {
   if (args.length !== 2 || !ticketPattern.test(args[0])) {
-    throw new Error('Usage: npm run jira:preview -- TEST2-87 https://approved-internal-report-url');
+    throw new Error('Usage: node scripts/jira-report-preview.mjs TEST2-87 https://approved-internal-report-url');
   }
   const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   const git = (...args) => execFileSync(process.env.TEST2_GIT || 'git', args, {
