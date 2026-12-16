@@ -1,0 +1,9 @@
+{
+  "schema": "v4-user-guide-update.v1",
+  "ticket": "TEST2-93",
+  "cycleId": "cycle-003",
+  "handoffId": "handoff-TEST2-93-cycle-003-guide-update",
+  "handoffVersion": "TEST2-93:cycle-003:guide_update_authoring:2",
+  "title": "Private guide updated",
+  "private": true
+}
