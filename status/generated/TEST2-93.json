@@ -35,7 +35,7 @@
     "qaOutcome": "Passed",
     "automationSuitability": "Unclassified",
     "actionOwner": "Coordinator",
-    "nextAction": "Create user-guide update authoring handoff",
+    "nextAction": "QA review complete",
     "reviewState": "Not Reviewed",
     "guideImpact": {
       "schema": "v4-user-guide-impact.v1",
@@ -48,7 +48,15 @@
       "reason": "Private guide impact assessed",
       "assessedAt": "2026-12-16T13:41:53.112Z"
     },
-    "guideUpdate": null,
+    "guideUpdate": {
+      "schema": "v4-user-guide-update.v1",
+      "ticket": "TEST2-93",
+      "cycleId": "cycle-003",
+      "handoffId": "handoff-TEST2-93-cycle-003-guide-update",
+      "handoffVersion": "TEST2-93:cycle-003:guide_update_authoring:2",
+      "title": "Private guide updated",
+      "private": true
+    },
     "retries": 1,
     "testAttempts": 2,
     "blockedStage": null,
