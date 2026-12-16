@@ -410,7 +410,9 @@ Policies are intentionally separate from prompts and code. `config/jira-import-r
 
 Before handover, run the complete regression workflow, verify background tasks and unattended GitHub access, exercise the MCP browser check, and put one representative ticket through import, criteria, testing, review/PDF and guide impact. Confirm exact remote output, successful bundling and an advanced/empty live queue—not just completed chats. Use the recovery table in [publisher operations](docs/publisher-operations.md) for faults; do not reset retries or discard output to conceal them.
 
-Static Playwright baseline integration is not part of the active pipeline yet. GitLab migration also requires replacing GitHub workflow dispatch, connector reads and publication verification, not merely changing the Git remote. For production, review repository visibility, data handling, account permissions and always-on host operation before reusing this test deployment.
+The **static Playwright updater proposal is archived**. It proposed turning suitable, passed Jira acceptance criteria into maintainable Playwright regression checks and feeding them into the existing static suites. TEST2 has no coordinator stage or job for this proposal. The separately maintained static Playwright suites and the browser automation used for dynamic ticket testing continue in their existing workflows. If the proposal is reopened, start with one reviewed regression check and validate it in the static deployment pipeline before adding automatic updates.
+
+GitLab migration requires replacing GitHub workflow dispatch, connector reads and publication verification. For production, review repository visibility, data handling, account permissions and always-on host operation before reusing this test deployment.
 
 
 ## Credit economy
@@ -455,7 +457,7 @@ Validate routing and existing contracts with:
 node --test scripts/qa-skills.test.mjs scripts/brief-contracts.test.mjs
 ```
 
-GitHub regression CI runs these checks too. GitLab runner integration and automatic AC-to-Playwright generation are separate work.
+GitHub regression CI runs these checks too. GitLab runner integration for the existing static suites is separate work.
 
 Further context savings: coordinator import/publication recovery and tester execution-host recovery are linked procedures loaded on the corresponding interruption. Normal ownership, freshness, checkpoint and publication gates stay in the main briefs. Reviewers keep a compact assessment while inspecting all required evidence and reopen unchanged images only to resolve a specific proof question. These changes reduce instruction and repeated-read overhead; they do not reduce acceptance coverage or demonstrate a measured credit saving.
 
