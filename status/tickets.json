@@ -6,12 +6,12 @@
     "handoffs": 1,
     "byWorkflowState": {
       "Blocked": 9,
-      "Retry Queued": 1,
+      "Ready": 1,
       "To Do": 1
     },
     "byQaOutcome": {
-      "Blocked": 9,
-      "Passed": 2
+      "Blocked": 8,
+      "Passed": 3
     }
   },
   "policy": {
@@ -126,17 +126,17 @@
       "cycleId": "cycle-003",
       "summary": "GIS: switch between base map styles",
       "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Retry Queued",
-      "qaStatus": "Ready for Testing",
-      "qaOutcome": "Blocked",
+      "workflowState": "Ready",
+      "qaStatus": "Awaiting Evidence Review",
+      "qaOutcome": "Passed",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Retry 1/1 queued; coordinator will start tester",
+      "nextAction": "Create final evidence review handoff",
       "updatedAt": "2026-11-19T13:27:41.252Z",
       "retries": 1,
       "retryLimit": 1,
-      "testAttempts": 1,
+      "testAttempts": 2,
       "reportAvailable": false,
       "editableReportAvailable": false,
       "retryLabel": "Retry 1/1"
