@@ -4,7 +4,9 @@ Create exactly one concise, evidence-backed guide update for the selected `guide
 
 ## Select and verify
 
-Read live GitHub `status/handoffs.json` first. Confirm the supplied handoff ID, ticket, action, and `handoffVersion` are still live. Read the listed `ticket.json`, generated ticket projection, passed `review.json`, `report.md`, `results.json`, `guide-impact.json`, `status/guide-updates.json`, `config/user-guide-plan.json`, and both user-guide policy files. In legacy mode, read the selected indexed amendment section and its `guide-update.json` from the same verified repository revision. If the handoff is absent or changed, return a no-op only in chat.
+Use the GitHub connector to read `status/handoffs.json` on live `main` before inspecting the Desktop checkout. Confirm the supplied handoff ID, ticket, action, and `handoffVersion` are still live. Only a successful live connector read that confirms the handoff is absent or changed permits a chat-only no-op. If the connector is unavailable after two attempts, return `github_handoff_unverified` in chat and stage nothing. A missing or older Desktop row is a sync issue, never evidence that the handoff is gone.
+
+Read the listed `ticket.json`, generated ticket projection, passed `review.json`, `report.md`, `results.json`, `guide-impact.json`, `status/guide-updates.json`, `config/user-guide-plan.json`, and both user-guide policy files. In legacy mode, read the selected indexed amendment section and its `guide-update.json` from the same verified repository revision.
 
 ## Write useful instructions
 
@@ -25,6 +27,8 @@ Read the target section and its reviewed evidence. Use the compact guide index t
 Apply `docs/user-guide-editorial-standard.md`. Give each addition a short action title such as “Change the base map style”. The title is printed above the procedure. Keep ordered actions in `steps`, and place an essential result or qualification in the step it belongs to. Use `notes` only for supplementary details. Read each step as it will appear with any figure reference rendered. Use natural wording such as “Open Map style (see [[FIGURE:1]]).”
 
 Inspect each selected screenshot at the size a reader will see it. Prefer reviewed views where the control or result is easy to find, with no unrelated panels, overlays or records competing for attention. Refer to icons by their verified name and visible shape when the interface displays no text label. If the cleanest available image still has distractions, describe exactly where to look without guessing what the image shows. Use only the distinct reviewed images the instructions need. The builder owns styling and pagination.
+
+For a control shown in a full-window screenshot, put its visible location in the instruction itself (for example, “In the top-right map toolbar, open Map style”). Keep the caption focused on the control or result. Include locations, scales or sample values only when they help the reader complete the task or recognise the expected result.
 
 Do not present a selected list of modules or controls as a complete inventory. Retain the source date and verified scope for every added factual claim; seeing a launcher card does not establish that its workflow works. Yellow markings cover all added or rewritten guide text, including titles, captions and notes.
 

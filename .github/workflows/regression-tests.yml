@@ -93,7 +93,7 @@ jobs:
         run: node --test scripts/review-input-identity.test.mjs
 
       - name: Check compact coordinator progress observations
-        run: node --test scripts/coordinator-observation.test.mjs
+        run: node --test scripts/coordinator-observation.test.mjs scripts/check-guide-authoring-ready.test.mjs
 
       - name: Recover published tests despite unavailable child-task lookups
         run: node --test scripts/reconcile-coordinator-tests.test.mjs
