@@ -1,1 +1,3 @@
-All three criteria blocked by launcher authentication; an initial authentication request returned HTTP 500 and the retry reached sign-in.
+# TEST2-93
+
+Map style chooser, change and restoration exercised; awaiting evidence review.

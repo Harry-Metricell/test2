@@ -1,86 +1,107 @@
 [
   {
     "criterion": "In an ordinary map view in GIS, open the Map style control and verify that its chooser shows the current base map style and at least one alternative.",
-    "outcome": "Blocked",
+    "outcome": "Passed",
     "evidence": [
-      "cycles/cycle-003/screenshots/attempt-001/criterion-1-blocker-c64a9ef0-57e4-4443-a947-55f8ebac3e34.png"
+      "cycles/cycle-003/screenshots/attempt-002/criterion-1-initial-8900de41-a747-4113-9979-cb03b4cf32f5.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-1-final-f8777174-b92f-4626-8b9b-884e4180b7f8.png"
     ],
+    "steps_taken": [
+      "Navigated to the launcher, opened GIS and opened Map style.",
+      "The chooser displayed the selected Street icon and alternatives; accessible button names include Street, Dark and Topology."
+    ],
+    "testedAt": "2026-12-16T13:22:03Z",
     "coverageChecks": [
       {
-        "assertion": "Chooser opens and identifies current style",
-        "outcome": "Blocked",
-        "evidence": []
+        "assertion": "Map style opens a chooser showing the current style",
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-1-final-f8777174-b92f-4626-8b9b-884e4180b7f8.png"
+        ]
       },
       {
         "assertion": "Chooser offers at least one alternative",
-        "outcome": "Blocked",
-        "evidence": []
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-1-final-f8777174-b92f-4626-8b9b-884e4180b7f8.png"
+        ]
       }
     ],
-    "steps_taken": [
-      "Navigated to the launcher; authentication returned an HTTP 500, then a retry reached the sign-in page.",
-      "Captured the visible blocker; did not operate sign-in controls."
-    ],
-    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/authenticate/Account/Login",
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
     "browserName": "Google Chrome",
-    "browserVersion": "157.0.8103.79",
-    "reason": "The launcher was unavailable because authentication did not recover; GIS and its map style control could not be reached. Authentication URL query omitted to avoid retaining transient sign-in parameters.",
-    "retryClass": "transient"
+    "browserVersion": "159.0.8154.59"
   },
   {
     "criterion": "Select an alternative style and verify that the visible base map changes while the location and zoom level remain the same, comparing recognisable map features or the scale bar before and after.",
-    "outcome": "Blocked",
+    "outcome": "Passed",
     "evidence": [
-      "cycles/cycle-003/screenshots/attempt-001/criterion-2-blocker-a2e03133-c32b-4b58-a953-c684bd322f7e.png"
+      "cycles/cycle-003/screenshots/attempt-002/criterion-2-initial-c62fdaa2-d540-4800-b841-592900957039.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-2-baseline-map-9f372b91-7917-4dcc-9d22-b9afb0188771.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-2-final-996a5b89-8745-4a05-bfe2-042cd8c909c1.png"
     ],
+    "steps_taken": [
+      "Started at the launcher and opened GIS. Captured the Street map centred on central London at the 200 m scale.",
+      "Opened Map style, selected Dark, closed the chooser and captured the settled map. Trafalgar Square, St James’s Park and the 200 m scale remained in the same positions.",
+      "Restored Street after the final capture."
+    ],
+    "testedAt": "2026-12-16T13:28:41Z",
     "coverageChecks": [
       {
-        "assertion": "Alternative changes visible base map",
-        "outcome": "Blocked",
-        "evidence": []
+        "assertion": "Selecting an alternative changes the visible base map",
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-baseline-map-9f372b91-7917-4dcc-9d22-b9afb0188771.png",
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-final-996a5b89-8745-4a05-bfe2-042cd8c909c1.png"
+        ]
       },
       {
         "assertion": "Location remains the same",
-        "outcome": "Blocked",
-        "evidence": []
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-baseline-map-9f372b91-7917-4dcc-9d22-b9afb0188771.png",
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-final-996a5b89-8745-4a05-bfe2-042cd8c909c1.png"
+        ]
       },
       {
         "assertion": "Zoom remains the same",
-        "outcome": "Blocked",
-        "evidence": []
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-baseline-map-9f372b91-7917-4dcc-9d22-b9afb0188771.png",
+          "cycles/cycle-003/screenshots/attempt-002/criterion-2-final-996a5b89-8745-4a05-bfe2-042cd8c909c1.png"
+        ]
       }
     ],
-    "steps_taken": [
-      "Navigated independently to the launcher; authentication returned an HTTP 500 request-failed page.",
-      "Captured the visible blocker; did not operate sign-in controls."
-    ],
-    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/authenticate/Account/Login",
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
     "browserName": "Google Chrome",
-    "browserVersion": "157.0.8103.79",
-    "reason": "The launcher was unavailable because authentication did not recover; GIS and its map style control could not be reached. Authentication URL query omitted to avoid retaining transient sign-in parameters.",
-    "retryClass": "transient"
+    "browserVersion": "159.0.8154.59"
   },
   {
     "criterion": "Select the original style and verify that the original base map is restored.",
-    "outcome": "Blocked",
+    "outcome": "Passed",
     "evidence": [
-      "cycles/cycle-003/screenshots/attempt-001/criterion-3-blocker-570c66dd-ad94-4100-85c3-67e1ed4e9fb5.png"
-    ],
-    "coverageChecks": [
-      {
-        "assertion": "Selecting original style restores original base map",
-        "outcome": "Blocked",
-        "evidence": []
-      }
+      "cycles/cycle-003/screenshots/attempt-002/criterion-3-initial-4a3e9cdd-f890-45b2-9ae8-3b9d8d4ecf21.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-3-baseline-map-e50d914c-2c7b-4d78-939a-a13d1a9af2fc.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-3-changed-map-7dae936d-c43d-477e-be59-6af98cfaf95b.png",
+      "cycles/cycle-003/screenshots/attempt-002/criterion-3-final-fb50cc73-40be-49b9-abf9-7b349bac71ca.png"
     ],
     "steps_taken": [
-      "Navigated independently to the launcher; authentication returned the sign-in page.",
-      "Captured the visible blocker; did not operate sign-in controls."
+      "Started at the launcher, opened GIS and captured the original Street map.",
+      "Selected Dark and captured the changed map. Reopened Map style, selected Street, closed the chooser and captured the restored map."
     ],
-    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/authenticate/Account/Login",
+    "testedAt": "2026-12-16T13:30:01Z",
+    "coverageChecks": [
+      {
+        "assertion": "Selecting the original style restores the original base map",
+        "outcome": "Passed",
+        "evidence": [
+          "cycles/cycle-003/screenshots/attempt-002/criterion-3-baseline-map-e50d914c-2c7b-4d78-939a-a13d1a9af2fc.png",
+          "cycles/cycle-003/screenshots/attempt-002/criterion-3-changed-map-7dae936d-c43d-477e-be59-6af98cfaf95b.png",
+          "cycles/cycle-003/screenshots/attempt-002/criterion-3-final-fb50cc73-40be-49b9-abf9-7b349bac71ca.png"
+        ]
+      }
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
     "browserName": "Google Chrome",
-    "browserVersion": "157.0.8103.79",
-    "reason": "The launcher was unavailable because authentication did not recover; GIS and its map style control could not be reached. Authentication URL query omitted to avoid retaining transient sign-in parameters.",
-    "retryClass": "transient"
+    "browserVersion": "159.0.8154.59"
   }
 ]
