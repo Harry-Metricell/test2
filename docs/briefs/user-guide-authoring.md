@@ -8,6 +8,8 @@ Use the GitHub connector to read `status/handoffs.json` on live `main` before in
 
 Read the listed `ticket.json`, generated ticket projection, passed `review.json`, `report.md`, `results.json`, `guide-impact.json`, `status/guide-updates.json`, `config/user-guide-plan.json`, and both user-guide policy files. In legacy mode, read the selected indexed amendment section and its `guide-update.json` from the same verified repository revision.
 
+If the handoff lists an `editorialRequest`, read it alongside the review and verify its ticket and cycle. Compare the requested correction with the installed section and the reviewed evidence before writing. Preserve valid surrounding instructions.
+
 ## Write useful instructions
 
 For `publicationMode: private`, use the local indexed guide. Run these commands from the TEST2 checkout using the publisher's Python:

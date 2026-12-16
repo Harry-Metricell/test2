@@ -526,6 +526,8 @@ function handoffFor(ticket) {
     && guideImpact?.decision === 'update_required'
     && passedReview
     && !guideUpdate?.title) {
+    const editorialPath = `tickets/${ticket.key}/guide-amendment-request.json`;
+    const editorialRequest = readJson(path.join(root, editorialPath), null);
     return {
       handoffId: `handoff-${ticket.key}-guide-update`,
       handoffVersion: `${ticket.key}:guide_update_authoring:${latestAttempt}`,
@@ -540,6 +542,9 @@ function handoffFor(ticket) {
         report: `tickets/${ticket.key}/report.md`,
         results: `tickets/${ticket.key}/results.json`,
         impact: `tickets/${ticket.key}/guide-impact.json`,
+        ...(editorialRequest?.cycleId === ticket.cycleId && {
+          editorialRequest: editorialPath,
+        }),
         policy: 'config/user-guide-update-policy.json'
       },
       expectedOutput: { path: `tickets/${ticket.key}/guide-update.json`, schema: 'v4-user-guide-update.v1' }

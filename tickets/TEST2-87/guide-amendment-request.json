@@ -1,0 +1,6 @@
+{
+  "ticket": "TEST2-87",
+  "cycleId": "cycle-003",
+  "sectionId": "gis.automobile.call",
+  "request": "Amend the existing Automobile Call section so readers can identify the sort control, recognise the resulting order and understand what opens when they select a sample. Use decisive reviewed figures and caption links next to the relevant actions. Retain supported existing guidance, including the no-data state."
+}
