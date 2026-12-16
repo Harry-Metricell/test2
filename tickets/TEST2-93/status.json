@@ -9,8 +9,8 @@
   "cycleId": "cycle-003",
   "jiraStatus": "READY FOR TESTING",
   "status": "READY FOR TESTING",
-  "blockedStage": "evidence_review",
+  "blockedStage": null,
   "qaOutcome": "Passed",
-  "nextAction": "Create final evidence review handoff",
+  "nextAction": "QA review complete",
   "updatedAt": "2026-11-19T13:27:41.252Z"
 }
