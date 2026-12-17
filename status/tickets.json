@@ -1,16 +1,17 @@
 {
   "schema": "v4-qa-status.v1",
-  "generatedAt": "2026-12-17T12:25:00.524Z",
+  "generatedAt": "2026-12-17T16:13:11.334+0000",
   "counts": {
-    "tickets": 12,
-    "handoffs": 0,
+    "tickets": 13,
+    "handoffs": 1,
     "byWorkflowState": {
       "Blocked": 9,
-      "Ready": 2,
+      "Ready": 3,
       "To Do": 1
     },
     "byQaOutcome": {
       "Blocked": 8,
+      "Not Tested": 1,
       "Passed": 4
     }
   },
@@ -160,6 +161,26 @@
       "reportAvailable": true,
       "editableReportAvailable": true,
       "retryLabel": "Retry 1/1"
+    },
+    {
+      "key": "TEST2-95",
+      "cycleId": "cycle-001",
+      "summary": "O2 V4 GIS smoke test: open the map and return to the launcher",
+      "jiraStatus": "READY FOR TESTING",
+      "workflowState": "Ready",
+      "qaStatus": "Criteria Check Required",
+      "qaOutcome": "Not Tested",
+      "guideImpact": null,
+      "guideUpdate": null,
+      "actionOwner": "Coordinator",
+      "nextAction": "Create criteria conversion handoff",
+      "updatedAt": "2026-12-17T16:13:11.334+0000",
+      "retries": 0,
+      "retryLimit": 1,
+      "testAttempts": 0,
+      "reportAvailable": false,
+      "editableReportAvailable": false,
+      "retryLabel": ""
     },
     {
       "key": "TEST2-90",

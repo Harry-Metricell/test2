@@ -1,5 +1,23 @@
 {
   "schema": "v4-qa-handoffs.v1",
-  "generatedAt": "2026-12-17T12:25:00.524Z",
-  "handoffs": []
+  "generatedAt": "2026-12-17T16:13:11.334+0000",
+  "handoffs": [
+    {
+      "handoffId": "handoff-TEST2-95-criteria",
+      "handoffVersion": "TEST2-95:criteria_conversion:2026-12-17T16:13:11.334+0000",
+      "action": "criteria_conversion",
+      "brief": "docs/briefs/criteria-conversion.md",
+      "owner": "criteria-converter",
+      "ticket": "TEST2-95",
+      "inputs": {
+        "ticketJson": "tickets/TEST2-95/ticket.json",
+        "generated": "status/generated/TEST2-95.json"
+      },
+      "expectedOutput": {
+        "path": "tickets/TEST2-95/criteria.md",
+        "schema": "v4-qa-criteria.v1"
+      },
+      "cycleId": "cycle-001"
+    }
+  ]
 }

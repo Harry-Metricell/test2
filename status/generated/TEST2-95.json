@@ -1,0 +1,48 @@
+{
+  "key": "TEST2-95",
+  "cycleId": "cycle-001",
+  "testingContext": null,
+  "id": "107080",
+  "summary": "O2 V4 GIS smoke test: open the map and return to the launcher",
+  "jira": {
+    "url": "https://metricell.atlassian.net/browse/TEST2-95",
+    "status": "READY FOR TESTING",
+    "priority": "Low",
+    "assignee": null,
+    "project": "TEST2",
+    "parent": null,
+    "created": "2026-12-17T16:12:59.710+0000",
+    "updated": "2026-12-17T16:13:11.334+0000"
+  },
+  "description": "Verify the standard navigation between the authenticated O2 V4 Dev launcher and GIS. Use the signed-in launcher at https://o2intelligence-v4-dev.metricell.com/launcher. No data selection, configuration changes, or test records are needed.\nAcceptance criteria\nOpening the GIS module from the launcher displays the GIS map canvas and its zoom controls.\nAfter opening GIS from the launcher in the same tab, using browser Back returns to the launcher and displays the GIS module card again.",
+  "acceptanceCriteria": [],
+  "files": {
+    "ticket": "tickets/TEST2-95/ticket.json",
+    "criteria": "tickets/TEST2-95/criteria.md",
+    "status": "tickets/TEST2-95/status.json",
+    "screenshots": "tickets/TEST2-95/screenshots/",
+    "reports": "tickets/TEST2-95/reports/"
+  },
+  "subtasks": [],
+  "source": {
+    "importedFrom": "https://metricell.atlassian.net/rest/api/3/issue/107080",
+    "importedAt": "2026-12-17T16:13:11.334+0000"
+  },
+  "status": {
+    "jiraStatus": "READY FOR TESTING",
+    "workflowState": "Ready",
+    "qaStatus": "Criteria Check Required",
+    "qaOutcome": "Not Tested",
+    "automationSuitability": "Unclassified",
+    "actionOwner": "Coordinator",
+    "nextAction": "Create criteria conversion handoff",
+    "reviewState": "Not Reviewed",
+    "guideImpact": null,
+    "guideUpdate": null,
+    "retries": 0,
+    "testAttempts": 0,
+    "blockedStage": null,
+    "updatedAt": "2026-12-17T16:13:11.334+0000",
+    "criteriaVerified": false
+  }
+}
