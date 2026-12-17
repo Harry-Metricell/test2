@@ -137,6 +137,8 @@ If the next handoff is temporarily absent after publishing, refetch after 30 sec
 
 Never run concurrent children for the same handoff. Permit at most one replacement only after a definite terminal/missing child, no staged output, no matching remote publication, the same still-live handoff and prescribed connector retries. Track the replacement in run state. Unobservable children, stale records, no-ops or publisher errors alone are insufficient. If a no-op's handoff has gone, rescan rather than replacing or staging output.
 
+Retain the original ready child ID and host in the active record's `supersededWorkers` array before replacing it. Once the exact output and successful bundler propagation are confirmed, register that record before retiring it with `node scripts/coordinator-worker-archive.mjs --record <handoffId> <verified-commit>`. Keep the same ignored run state on subsequent writes. See [worker chat retention](references/coordinator-worker-retention.md) for the seven-day archive sweep. The sweep never delays QA or changes Jira.
+
 After stage changes, blocks or pending children, rescan other eligible work. A failed/blocked ticket must not suppress later tickets. Preserve unresolved bookkeeping. Do not carry an old-stage warning forward as a reason to skip a newly eligible tester.
 
 Return one compact structured summary only when the live queue has no actionable handoffs, no setups/children/publication/bundler operations started by this run remain, and fresh import proof passes; or when definite user action is required. Never claim completion with remaining actionable work or stale import. User-action exits must report unresolved work honestly, not label it complete.

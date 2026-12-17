@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { recordPublishedWorkers } from './coordinator-worker-archive.mjs';
 
 export function reconcilePublishedTests(state, handoffs, histories) {
   if (!state || !Array.isArray(state.active) || !Array.isArray(handoffs)) throw new Error('Invalid coordinator state or handoff snapshot');
@@ -69,6 +70,12 @@ function main() {
   }
   const result = reconcilePublishedTests(state, handoffs, histories);
   if (args.includes('--apply') && result.retired.length) {
+    // Only the connector snapshot explicitly proves a successful bundler run.
+    if (option('--snapshot')) {
+      for (const record of state.active.filter(item => result.retired.includes(item.handoffId))) {
+        result.state = recordPublishedWorkers(result.state, record, commit);
+      }
+    }
     fs.copyFileSync(statePath, `${statePath}.before-reconcile-${Date.now()}.json`);
     fs.writeFileSync(statePath, JSON.stringify(result.state, null, 2) + '\n');
   }

@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { reconcilePublishedTests, validateRecoverySnapshot } from './reconcile-coordinator-tests.mjs';
 
-const record = { ticket: 'TEST2-50', stage: 'test_ticket', handoffId: 'handoff-TEST2-50-test-attempt-001', childTaskId: 'unavailable-task', lastObservedState: 'task_query_unavailable' };
+const record = { ticket: 'TEST2-50', stage: 'test_ticket', handoffId: 'handoff-TEST2-50-test-attempt-001',
+  childTaskId: '00000000-0000-0000-0000-000000000001', childHostId: 'local', lastObservedState: 'task_query_unavailable' };
 const output = { ticket: record.ticket, handoffId: record.handoffId, results: [{ outcome: 'Passed' }] };
 test('published exact tester history plus advanced queue retires unavailable task tracking', () => {
   const result = reconcilePublishedTests({ active: [record] }, [{ handoffId: 'review-50' }], () => [output]);
@@ -51,7 +52,10 @@ test('connector CLI reconciles without Git and backs up only local operational s
       encoding: 'utf8', windowsHide: true, env: { ...process.env, TEST2_GIT: path.join(root, 'git-does-not-exist') }
     }));
     assert.deepEqual(result.retired, [record.handoffId]);
-    assert.deepEqual(JSON.parse(fs.readFileSync(statePath, 'utf8')).active, []);
+    const saved = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+    assert.deepEqual(saved.active, []);
+    assert.deepEqual(saved.archiveCandidates.map(({ childTaskId, commit }) => [childTaskId, commit]),
+      [[record.childTaskId, 'a'.repeat(40)]]);
     const backup = fs.readdirSync(root).find(file => file.startsWith('state.json.before-reconcile-'));
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, backup), 'utf8')).active, [record]);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
