@@ -1,0 +1,54 @@
+{
+  "key": "TEST2-96",
+  "cycleId": "cycle-001",
+  "testingContext": null,
+  "id": "107081",
+  "summary": "Add Beacon Status Map Legend",
+  "jira": {
+    "url": "https://metricell.atlassian.net/browse/TEST2-96",
+    "status": "READY FOR TESTING",
+    "priority": "Low",
+    "assignee": null,
+    "project": "TEST2",
+    "parent": null,
+    "created": "2026-12-17T16:54:15.586+0000",
+    "updated": "2026-12-17T16:54:25.016+0000"
+  },
+  "description": "Source: VM2ST-68 · Parent: VM2ST-64 — Beacon Migration\nAs a SmartTools user\nI want to see a status legend over the Beacon map\nSo that I can interpret Beacon marker and cluster colours without selecting a Beacon\nIssue/Change Description:\nAdd a persistent legend within the Beacon map view. It must use the same status mapping as the map markers, side-panel status indicators, and cluster severity:\nOperational — green\nWarning — yellow\nAlarming — red\nDisabled — grey\nThis story depends on VM2ST-67 for the status-marker mapping. It includes a non-interactive legend only; changing filters, markers, cluster logic, status values, and report functionality are out of scope.\nAcceptance Criteria:\nGiven the Beacon map is displayed, when the map finishes loading, then a visible legend shows Operational, Warning, Alarming, and Disabled with their green, yellow, red, and grey marker representations.\nGiven a user compares the legend with a Beacon marker, side-panel status indicator, or cluster, when they represent the same status, then the label and colour mapping are consistent.\nGiven one or more status filters are applied, when a status is hidden from the map, then the full legend remains visible to explain the possible marker statuses.\nGiven a user cannot distinguish colours, when they view the legend, then each status is identifiable by its text label as well as colour.\nGiven the map is used at supported viewport sizes, when the legend is displayed, then it does not prevent normal map navigation or point selection.\nObject Change List:\nMerge Requests\nDocusaurus Requests\nMerge to Master:\nApplication Merge Requests\nMerge to test:\nMerge to main:\nProject Upgrader Merge Requests\nFeature folder merge:\nVersion folder Merge:\nDatabase Merge Requests\nMerge to staging:\nMerge to main:",
+  "acceptanceCriteria": [
+    "Given the Beacon map is displayed, when the map finishes loading, then a visible legend shows Operational, Warning, Alarming, and Disabled with their green, yellow, red, and grey marker representations.",
+    "Given a user compares the legend with a Beacon marker, side-panel status indicator, or cluster, when they represent the same status, then the label and colour mapping are consistent.",
+    "Given one or more status filters are applied, when a status is hidden from the map, then the full legend remains visible to explain the possible marker statuses.",
+    "Given a user cannot distinguish colours, when they view the legend, then each status is identifiable by its text label as well as colour.",
+    "Given the map is used at supported viewport sizes, when the legend is displayed, then it does not prevent normal map navigation or point selection."
+  ],
+  "files": {
+    "ticket": "tickets/TEST2-96/ticket.json",
+    "criteria": "tickets/TEST2-96/criteria.md",
+    "status": "tickets/TEST2-96/status.json",
+    "screenshots": "tickets/TEST2-96/screenshots/",
+    "reports": "tickets/TEST2-96/reports/"
+  },
+  "subtasks": [],
+  "source": {
+    "importedFrom": "https://metricell.atlassian.net/rest/api/3/issue/107081",
+    "importedAt": "2026-12-17T16:54:25.016+0000"
+  },
+  "status": {
+    "jiraStatus": "READY FOR TESTING",
+    "workflowState": "Ready",
+    "qaStatus": "Criteria Check Required",
+    "qaOutcome": "Not Tested",
+    "automationSuitability": "Unclassified",
+    "actionOwner": "Coordinator",
+    "nextAction": "Create criteria conversion handoff",
+    "reviewState": "Not Reviewed",
+    "guideImpact": null,
+    "guideUpdate": null,
+    "retries": 0,
+    "testAttempts": 0,
+    "blockedStage": null,
+    "updatedAt": "2026-12-17T16:54:25.016+0000",
+    "criteriaVerified": false
+  }
+}
