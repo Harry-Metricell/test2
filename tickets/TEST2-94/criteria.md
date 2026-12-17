@@ -1,8 +1,8 @@
-<!-- Generated from Jira acceptance criteria. -->
+<!-- Converted from the complete Jira ticket source; each item has a testable starting state, action, and observable result. -->
 
-- [ ] Given the Beacon side-panel list has loaded, when a user enters text in the search field, then only Beacons whose names contain that text are displayed.
-- [ ] Given a user enters search text using different letter casing, when matching Beacon names are displayed, then matching is case-insensitive.
-- [ ] Given a user enters part of a Beacon name, when the search is applied, then the full Beacon name does not need to be entered for it to match.
-- [ ] Given no Beacon name matches the search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.
-- [ ] Given a user clears the search text, when the list refreshes, then all currently available Beacons are displayed again.
-- [ ] Given a user searches the list, when results are displayed, then the current map view and active filters remain unchanged.
+## Acceptance Criteria
+
+- [ ] Given the Beacon side-panel list has loaded, when a user enters text in the name search field, then only currently available Beacons whose names contain the entered text are displayed, with matching independent of letter casing and without requiring the full name.
+- [ ] Given the currently available Beacon list contains no name matching the entered search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.
+- [ ] Given a search is applied to the Beacon side-panel list, when the user clears the search text and the list refreshes, then all currently available Beacons are displayed again.
+- [ ] Given the Beacon side-panel list has loaded with its current map view, active group/profile/status filters, list sorting and favourites, when the user searches by name and results are displayed, then the map markers, active filters, list sorting and favourites remain unchanged.
