@@ -1,6 +1,6 @@
 # Ticket Status
 
-Updated: 2026-11-19T13:27:41.252Z
+Updated: 2026-12-17T11:09:17.108+0000
 
 | Ticket | Jira Status | QA Status | Retry | Summary |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Updated: 2026-11-19T13:27:41.252Z
 | TEST2-87 | Blocked | Evidence Reviewed |  | Display Call Point Details |
 | TEST2-89 | Blocked | Blocked |  | Map and inspect MS Teams Call results |
 | TEST2-93 | READY FOR TESTING | Evidence Reviewed | Retry 1/1 | GIS: switch between base map styles |
+| TEST2-94 | READY FOR TESTING | Criteria Check Required |  | Search Beacon List |
 | TEST2-90 | TESTING IN PROGRESS | Blocked |  | Map and inspect Automobile call results |
 | TEST2-78 | To Do | Evidence Reviewed |  | V4 GIS: search Surveyor and preserve the actual initial map and layer state |
 | TEST2-84 | To Do | Blocked |  | View Building Details and Floorplans |

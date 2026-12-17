@@ -1,0 +1,55 @@
+{
+  "key": "TEST2-94",
+  "cycleId": "cycle-001",
+  "testingContext": null,
+  "id": "107079",
+  "summary": "Search Beacon List",
+  "jira": {
+    "url": "https://metricell.atlassian.net/browse/TEST2-94",
+    "status": "READY FOR TESTING",
+    "priority": "Low",
+    "assignee": null,
+    "project": "TEST2",
+    "parent": null,
+    "created": "2026-12-17T11:08:53.626+0000",
+    "updated": "2026-12-17T11:09:17.108+0000"
+  },
+  "description": "Source: VM2ST-74 · Parent: VM2ST-64 — Beacon Migration\nAs a SmartTools user\nI want to search the Beacon side-panel list by name\nSo that I can quickly find a specific Beacon\nIssue/Change Description:\nAdd a name search field to the Beacon side panel. Entered text filters the currently available list using a case-insensitive partial match against Beacon names. Clearing the search restores the current unsearched list.\nThis story covers client-side name searching only. It must not change map markers, active group/profile/status filters, list sorting, favourites, or report behaviour.\nAcceptance Criteria:\nGiven the Beacon side-panel list has loaded, when a user enters text in the search field, then only Beacons whose names contain that text are displayed.\nGiven a user enters search text using different letter casing, when matching Beacon names are displayed, then matching is case-insensitive.\nGiven a user enters part of a Beacon name, when the search is applied, then the full Beacon name does not need to be entered for it to match.\nGiven no Beacon name matches the search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.\nGiven a user clears the search text, when the list refreshes, then all currently available Beacons are displayed again.\nGiven a user searches the list, when results are displayed, then the current map view and active filters remain unchanged.\nObject Change List:\nMerge Requests\nDocusaurus Requests\nMerge to Master:\nApplication Merge Requests\nMerge to test:\nMerge to main:\nProject Upgrader Merge Requests\nFeature folder merge:\nVersion folder Merge:\nDatabase Merge Requests\nMerge to staging:\nMerge to main:",
+  "acceptanceCriteria": [
+    "Given the Beacon side-panel list has loaded, when a user enters text in the search field, then only Beacons whose names contain that text are displayed.",
+    "Given a user enters search text using different letter casing, when matching Beacon names are displayed, then matching is case-insensitive.",
+    "Given a user enters part of a Beacon name, when the search is applied, then the full Beacon name does not need to be entered for it to match.",
+    "Given no Beacon name matches the search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.",
+    "Given a user clears the search text, when the list refreshes, then all currently available Beacons are displayed again.",
+    "Given a user searches the list, when results are displayed, then the current map view and active filters remain unchanged."
+  ],
+  "files": {
+    "ticket": "tickets/TEST2-94/ticket.json",
+    "criteria": "tickets/TEST2-94/criteria.md",
+    "status": "tickets/TEST2-94/status.json",
+    "screenshots": "tickets/TEST2-94/screenshots/",
+    "reports": "tickets/TEST2-94/reports/"
+  },
+  "subtasks": [],
+  "source": {
+    "importedFrom": "https://metricell.atlassian.net/rest/api/3/issue/107079",
+    "importedAt": "2026-12-17T11:09:17.108+0000"
+  },
+  "status": {
+    "jiraStatus": "READY FOR TESTING",
+    "workflowState": "Ready",
+    "qaStatus": "Criteria Check Required",
+    "qaOutcome": "Not Tested",
+    "automationSuitability": "Unclassified",
+    "actionOwner": "Coordinator",
+    "nextAction": "Create criteria conversion handoff",
+    "reviewState": "Not Reviewed",
+    "guideImpact": null,
+    "guideUpdate": null,
+    "retries": 0,
+    "testAttempts": 0,
+    "blockedStage": null,
+    "updatedAt": "2026-12-17T11:09:17.108+0000",
+    "criteriaVerified": false
+  }
+}

@@ -1,16 +1,17 @@
 {
   "schema": "v4-qa-status.v1",
-  "generatedAt": "2026-11-19T13:27:41.252Z",
+  "generatedAt": "2026-12-17T11:09:17.108+0000",
   "counts": {
-    "tickets": 11,
-    "handoffs": 0,
+    "tickets": 12,
+    "handoffs": 1,
     "byWorkflowState": {
       "Blocked": 9,
-      "Ready": 1,
+      "Ready": 2,
       "To Do": 1
     },
     "byQaOutcome": {
       "Blocked": 8,
+      "Not Tested": 1,
       "Passed": 3
     }
   },
@@ -140,6 +141,26 @@
       "reportAvailable": true,
       "editableReportAvailable": true,
       "retryLabel": "Retry 1/1"
+    },
+    {
+      "key": "TEST2-94",
+      "cycleId": "cycle-001",
+      "summary": "Search Beacon List",
+      "jiraStatus": "READY FOR TESTING",
+      "workflowState": "Ready",
+      "qaStatus": "Criteria Check Required",
+      "qaOutcome": "Not Tested",
+      "guideImpact": null,
+      "guideUpdate": null,
+      "actionOwner": "Coordinator",
+      "nextAction": "Create criteria conversion handoff",
+      "updatedAt": "2026-12-17T11:09:17.108+0000",
+      "retries": 0,
+      "retryLimit": 1,
+      "testAttempts": 0,
+      "reportAvailable": false,
+      "editableReportAvailable": false,
+      "retryLabel": ""
     },
     {
       "key": "TEST2-90",
