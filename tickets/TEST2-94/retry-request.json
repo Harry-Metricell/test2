@@ -1,0 +1,11 @@
+{
+  "schema": "v4-qa-retry-request.v1",
+  "ticket": "TEST2-94",
+  "cycleId": "cycle-001",
+  "requestId": "TEST2-94-corrected-beacon-criteria-attempt-002",
+  "requestedAt": "2026-12-17T12:22:45Z",
+  "authorizedBy": "human",
+  "reason": "User requested one retest with the missing report-behaviour criterion and complete before-and-after list and filter evidence.",
+  "afterAttempt": 1,
+  "targetAttempt": 2
+}

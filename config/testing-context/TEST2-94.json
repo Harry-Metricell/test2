@@ -1,0 +1,22 @@
+{
+  "schema": "v4-qa-testing-context.v1",
+  "ticket": "TEST2-94",
+  "source": {
+    "key": "VM2ST-74",
+    "url": "https://metricell.atlassian.net/browse/VM2ST-74",
+    "parent": { "key": "VM2ST-64", "summary": "Beacon Migration" }
+  },
+  "targetModule": "Beacons",
+  "resolution": {
+    "authority": "human",
+    "confirmedAt": "2026-12-17",
+    "reason": "User requested a corrected TEST2-94 retest of the Beacon search from VM2ST-74, with the source and copied Jira tickets unchanged."
+  },
+  "scopeRule": "Use the Beacons layer and its right-hand Search Beacons field in GIS. The Device Administration Beacon table is out of scope. The report check is a comparison with the existing Beacon report behaviour, not a validation of the report's data or contents.",
+  "evidencePlan": [
+    "Before searching, record the complete currently available Beacon list under the selected filters and ordering. Scroll to the end and capture overlapping views or an allowed read-only list snapshot with proof of completeness. Compare the mixed-case partial search results against that complete list, including all expected matches, and compare full ordered identities and counts after clearing. If a passive browser request log is available, use it to check whether typing a name reloads the list. Treat the log as supporting evidence rather than a substitute for the visible results.",
+    "Establish and compare the active group, profile and status selections, ordering, favourites and plotted map markers at the same map extent before and after search. Use a view containing real Beacon markers and a known filter or sort baseline. Check the order of multiple matches where possible. Report any unavailable option or missing fixture explicitly.",
+    "Check that entering a name does not open a report. Follow the existing report route for the same Beacon before and after searching, confirm the same selection and report view, and close it using the ordinary control. If the report route or fixture is unavailable, retain that evidence and mark the check accordingly.",
+    "Keep complete list captures in private evidence. Use a compact version of the reconciliation and only the decisive evidence in the report. Avoid reproducing identifying Beacon labels or device numbers in report text."
+  ]
+}
