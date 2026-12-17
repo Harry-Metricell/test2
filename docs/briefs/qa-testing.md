@@ -128,7 +128,15 @@ Include exactly one result per canonical checklist criterion. results[].criterio
 
 Verify staged JSON exists and is non-empty. Do not write permanent reports, ticket files, criteria, Jira, credentials or repository helper scripts; use staging or temporary system files only.
 
-Return only a compact receipt with handoffId, ticket and staged true. For no-op/failure, return a compact reason. Do not repeat results, steps, screenshots or report text in chat. Stay quiet during routine calls; host-required progress updates must be one short sentence.
+### Completion gate
+
+Once a live handoff has been accepted, continue until every canonical criterion has a result. Partial evidence, a difficult comparison, or unfinished criteria are reasons to continue and checkpoint. Before reporting success, verify that the exact handoff/version's complete `test-output.json` was written, or that the publisher already consumed and published that exact output. Complete cleanup and release only your own lease as specified above.
+
+When a concrete obstacle prevents testing, record the observed symptom, affected criterion, and missing prerequisite or tool error. Preserve completed results and sealed evidence. If the obstacle prevents checking additional criteria, record each affected criterion as Blocked with the actual shared reason and the appropriate retryClass, then stage the complete output. Never infer a product outcome for work you did not perform.
+
+If a tool, staging or ownership error prevents following that route, perform the applicable bounded recovery first. If still unable to stage safely, preserve the checkpoint and evidence, and return `staged: false` with `status: "worker_execution_blocked"`, handoffId, handoffVersion, ticket, the exact failed operation and error, and current criterion if known. A stale/ineligible handoff, or a busy lease before browser work, can use a compact no-op with its specific reason. An incomplete test without an observed blocker is never a terminal receipt.
+
+Return only the compact receipt. A completed test receipt includes handoffId, handoffVersion, ticket and `staged: true`. Keep results and evidence out of chat.
 
 
 
