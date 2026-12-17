@@ -5,8 +5,8 @@
 - Jira status: Blocked
 - QA outcome: Passed
 - Workflow state: Blocked
-- Action owner: Coordinator
-- Next action: Create user-guide update authoring handoff
+- Action owner: Human
+- Next action: Awaiting controlled tester verification release; Jira: Blocked
 - Jira: https://metricell.atlassian.net/browse/TEST2-87
 
 ## Acceptance Criteria
