@@ -1,0 +1,200 @@
+{
+  "cycleId": "cycle-001",
+  "results": [
+    {
+      "steps_taken": [
+        "Started at launcher, opened GIS and added Beacons.",
+        "The unsearched list showed multiple names; entered pItT and observed Colin Pitts as the sole returned card.",
+        "Removed the test-created Beacons layer."
+      ],
+      "browserVersion": "159.0.8154.59",
+      "criterion": "Given the Beacon side-panel list has loaded, when a user enters text in the name search field, then only currently available Beacons whose names contain the entered text are displayed, with matching independent of letter casing and without requiring the full name.",
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "retryClass": "manual",
+      "testedAt": "2026-12-17T11:57:50Z",
+      "coverageChecks": [
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-baseline-17cea303-c829-4aab-be8c-99745fe30284.png",
+            "screenshots/attempt-001/criterion-1-final-06d0b456-3138-4d16-87ee-18125eef3cf5.png"
+          ],
+          "assertion": "Only currently available matching names are displayed"
+        },
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-final-06d0b456-3138-4d16-87ee-18125eef3cf5.png"
+          ],
+          "assertion": "Matching ignores letter case"
+        },
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-final-06d0b456-3138-4d16-87ee-18125eef3cf5.png"
+          ],
+          "assertion": "A partial name matches"
+        }
+      ],
+      "evidence": [
+        "screenshots/attempt-001/criterion-1-initial-bfbb816f-917e-4ccf-91b8-72261f261bfd.png",
+        "screenshots/attempt-001/criterion-1-baseline-17cea303-c829-4aab-be8c-99745fe30284.png",
+        "screenshots/attempt-001/criterion-1-final-06d0b456-3138-4d16-87ee-18125eef3cf5.png"
+      ],
+      "browserName": "Google Chrome",
+      "reason": "The mixed-case partial query returned the matching card, but the complete unsearched list was not retained in reviewable evidence to reconcile every available name.",
+      "outcome": "Unverified"
+    },
+    {
+      "steps_taken": [
+        "Started at launcher, opened GIS and added Beacons.",
+        "Entered zzzz-no-such-beacon-91827; the panel displayed No Beacons match your search and no cards.",
+        "Replaced the query with pitt and the Colin Pitts card appeared, demonstrating the field remained usable.",
+        "Removed the test-created Beacons layer."
+      ],
+      "criterion": "Given the currently available Beacon list contains no name matching the entered search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.",
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "testedAt": "2026-12-17T11:59:05Z",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-2-no-match-ea722ac0-d331-49b0-a15d-de93f1021c84.png"
+          ],
+          "assertion": "No Beacon cards displayed for nonmatching text"
+        },
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-2-no-match-ea722ac0-d331-49b0-a15d-de93f1021c84.png",
+            "screenshots/attempt-001/criterion-2-final-b3658a1f-ec37-4a05-b607-d2c091c26e18.png"
+          ],
+          "assertion": "Search field remains usable"
+        }
+      ],
+      "evidence": [
+        "screenshots/attempt-001/criterion-2-initial-23faef19-9d09-41bb-b61b-d5acdad43159.png",
+        "screenshots/attempt-001/criterion-2-no-match-ea722ac0-d331-49b0-a15d-de93f1021c84.png",
+        "screenshots/attempt-001/criterion-2-final-b3658a1f-ec37-4a05-b607-d2c091c26e18.png"
+      ],
+      "browserName": "Google Chrome",
+      "outcome": "Passed",
+      "browserVersion": "159.0.8154.59"
+    },
+    {
+      "steps_taken": [
+        "Started at launcher, opened GIS and added Beacons.",
+        "Captured unsearched list, searched pitt, then cleared the search.",
+        "The visible top cards returned; the entire list was not reconciled.",
+        "Removed the test-created Beacons layer."
+      ],
+      "browserVersion": "159.0.8154.59",
+      "criterion": "Given a search is applied to the Beacon side-panel list, when the user clears the search text and the list refreshes, then all currently available Beacons are displayed again.",
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "retryClass": "manual",
+      "testedAt": "2026-12-17T12:00:35Z",
+      "coverageChecks": [
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-3-baseline-02b37862-058d-45ba-9591-a7067631c741.png",
+            "screenshots/attempt-001/criterion-3-searched-5fa2b485-4ada-4031-8cfa-983e31ba8594.png",
+            "screenshots/attempt-001/criterion-3-final-1a25fc2a-372b-408c-bc66-4bfca6b7a63d.png"
+          ],
+          "assertion": "Clearing restores all currently available Beacons"
+        }
+      ],
+      "evidence": [
+        "screenshots/attempt-001/criterion-3-initial-0c98880e-d2e2-4acd-9f88-f0e560cea3f5.png",
+        "screenshots/attempt-001/criterion-3-baseline-02b37862-058d-45ba-9591-a7067631c741.png",
+        "screenshots/attempt-001/criterion-3-searched-5fa2b485-4ada-4031-8cfa-983e31ba8594.png",
+        "screenshots/attempt-001/criterion-3-final-1a25fc2a-372b-408c-bc66-4bfca6b7a63d.png"
+      ],
+      "browserName": "Google Chrome",
+      "reason": "Clearing restored the visible top cards, but complete before and after list identities were not retained for the all-Beacons comparison.",
+      "outcome": "Unverified"
+    },
+    {
+      "steps_taken": [
+        "Started at launcher, opened GIS and added Beacons.",
+        "Captured baseline, searched pitt and captured resulting state.",
+        "The same map viewport, Status order control and Favourites (0) were visible.",
+        "Removed the test-created Beacons layer."
+      ],
+      "browserVersion": "159.0.8154.59",
+      "criterion": "Given the Beacon side-panel list has loaded with its current map view, active group/profile/status filters, list sorting and favourites, when the user searches by name and results are displayed, then the map markers, active filters, list sorting and favourites remain unchanged.",
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "retryClass": "manual",
+      "testedAt": "2026-12-17T12:01:50Z",
+      "coverageChecks": [
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "Map markers remain unchanged"
+        },
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "Active group filter remains unchanged"
+        },
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "Active profile filter remains unchanged"
+        },
+        {
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "Active status filter remains unchanged"
+        },
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "List sorting remains unchanged"
+        },
+        {
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+            "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+          ],
+          "assertion": "Favourites remain unchanged"
+        }
+      ],
+      "evidence": [
+        "screenshots/attempt-001/criterion-4-initial-57280a1d-81ce-4136-8cb0-7915d35955a4.png",
+        "screenshots/attempt-001/criterion-4-baseline-00f269d1-8aee-453a-8388-1975e44d4ce3.png",
+        "screenshots/attempt-001/criterion-4-final-507a83c0-8740-481f-bc2e-218765c3977a.png"
+      ],
+      "browserName": "Google Chrome",
+      "reason": "The displayed map view, Status sort and zero favourites appear unchanged, but map markers and group/profile/status configuration were not independently established and compared.",
+      "outcome": "Unverified"
+    }
+  ],
+  "evidenceFolder": ".agent-staging/handoff-TEST2-94-test-attempt-001/screenshots",
+  "ticket": "TEST2-94",
+  "handoffVersion": "TEST2-94:test_ticket:1",
+  "reason": "",
+  "noOp": false,
+  "qaStatus": "Awaiting Evidence Review",
+  "conciseReport": "## TEST2-94 QA attempt\n\nMixed-case partial search and the no-match state were observed. Complete list restoration and preservation comparisons need further evidence.",
+  "handoffId": "handoff-TEST2-94-test-attempt-001",
+  "reportPath": "",
+  "historyAttempt": 1,
+  "recordedAt": "2026-12-17T12:11:51.623Z"
+}
