@@ -2,17 +2,17 @@
   "schema": "v4-qa-status.v1",
   "generatedAt": "2026-12-17T16:54:25.016+0000",
   "counts": {
-    "tickets": 14,
+    "tickets": 13,
     "handoffs": 0,
     "byWorkflowState": {
       "Blocked": 10,
-      "Ready": 3,
+      "Ready": 2,
       "To Do": 1
     },
     "byQaOutcome": {
       "Blocked": 8,
       "Failed": 1,
-      "Passed": 5
+      "Passed": 4
     }
   },
   "policy": {
@@ -135,26 +135,6 @@
       "actionOwner": "Coordinator",
       "nextAction": "QA review complete",
       "updatedAt": "2026-11-19T13:27:41.252Z",
-      "retries": 1,
-      "retryLimit": 1,
-      "testAttempts": 2,
-      "reportAvailable": true,
-      "editableReportAvailable": true,
-      "retryLabel": "Retry 1/1"
-    },
-    {
-      "key": "TEST2-94",
-      "cycleId": "cycle-001",
-      "summary": "Search Beacon List",
-      "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Ready",
-      "qaStatus": "Evidence Reviewed",
-      "qaOutcome": "Passed",
-      "guideImpact": "not_needed",
-      "guideUpdate": null,
-      "actionOwner": "Coordinator",
-      "nextAction": "QA review complete",
-      "updatedAt": "2026-12-17T12:25:00.524Z",
       "retries": 1,
       "retryLimit": 1,
       "testAttempts": 2,
