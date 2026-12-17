@@ -6,7 +6,7 @@
   "collectionCheckedHour": "2026-12-17T17:00:00.000Z",
   "collectionStatus": "partial_source_access",
   "measurementWindowDays": 14,
-  "observedThrough": "2026-12-17T17:05:37.235Z",
+  "observedThrough": "2026-12-17T17:19:46.349Z",
   "tickets": {
     "TEST2-87": {
       "measuredChats": 1,
@@ -150,7 +150,7 @@
       }
     },
     "TEST2-96": {
-      "measuredChats": 2,
+      "measuredChats": 4,
       "unavailableChats": 0,
       "roles": {
         "criteria-conversion": {
@@ -162,14 +162,23 @@
           "reasoning_output_tokens": 439,
           "total_tokens": 287192
         },
-        "qa-testing": {
+        "evidence-review": {
           "measuredChats": 1,
           "unavailableChats": 0,
-          "input_tokens": 916019,
-          "cached_input_tokens": 861492,
-          "output_tokens": 1235,
-          "reasoning_output_tokens": 106,
-          "total_tokens": 917254
+          "input_tokens": 432370,
+          "cached_input_tokens": 384250,
+          "output_tokens": 2547,
+          "reasoning_output_tokens": 93,
+          "total_tokens": 434917
+        },
+        "qa-testing": {
+          "measuredChats": 2,
+          "unavailableChats": 0,
+          "input_tokens": 7782565,
+          "cached_input_tokens": 7638502,
+          "output_tokens": 11609,
+          "reasoning_output_tokens": 1020,
+          "total_tokens": 7794174
         }
       }
     }
