@@ -1,0 +1,231 @@
+{
+  "handoffId": "handoff-TEST2-96-test-attempt-001",
+  "handoffVersion": "TEST2-96:test_ticket:1",
+  "cycleId": "cycle-001",
+  "ticket": "TEST2-96",
+  "qaStatus": "Awaiting Evidence Review",
+  "results": [
+    {
+      "criterion": "When the Beacon map finishes loading, a persistent, non-interactive legend is visible with the four status labels and marker representations: Operational (green), Warning (yellow), Alarming (red), and Disabled (grey).",
+      "outcome": "Failed",
+      "evidence": [
+        "screenshots/attempt-001/criterion-1-initial-d0879a6a-f592-4aee-a2b5-83914cfdcca7.png",
+        "screenshots/attempt-001/criterion-1-before-6544e042-97e2-44d8-ba09-ad4f2a1fb020.png",
+        "screenshots/attempt-001/criterion-1-final-bdc43d02-8b8a-4a79-b9e2-6ad4f7c5c4c2.png"
+      ],
+      "steps_taken": [
+        "Started at launcher; opened Device Administration Beacon Admin overview while locating the map, then returned to launcher and opened GIS with the existing Beacons layer.",
+        "Observed the settled four-entry legend and a green Operational marker. Activated Hide Operational; the entry dimmed and the marker disappeared. Restored Show Operational."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.59",
+      "testedAt": "2026-12-17T17:10:18Z",
+      "reason": "The Operational legend entry is interactive: activating it hides the Operational marker and changes the eye control. The source explicitly requires a non-interactive legend.",
+      "coverageChecks": [
+        {
+          "assertion": "Legend visible after Beacon map loads",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-before-6544e042-97e2-44d8-ba09-ad4f2a1fb020.png"
+          ]
+        },
+        {
+          "assertion": "Operational green, Warning yellow, Alarming red and Disabled grey representations",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-before-6544e042-97e2-44d8-ba09-ad4f2a1fb020.png"
+          ]
+        },
+        {
+          "assertion": "Legend is non-interactive",
+          "outcome": "Failed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-before-6544e042-97e2-44d8-ba09-ad4f2a1fb020.png",
+            "screenshots/attempt-001/criterion-1-final-bdc43d02-8b8a-4a79-b9e2-6ad4f7c5c4c2.png"
+          ]
+        },
+        {
+          "assertion": "Legend persists throughout map use",
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-001/criterion-1-before-6544e042-97e2-44d8-ba09-ad4f2a1fb020.png",
+            "screenshots/attempt-001/criterion-1-final-bdc43d02-8b8a-4a79-b9e2-6ad4f7c5c4c2.png"
+          ]
+        }
+      ],
+      "retryClass": "product"
+    },
+    {
+      "criterion": "For each status represented by a Beacon map marker, side-panel status indicator, or cluster severity, the legend shows the same status label and colour mapping as that representation.",
+      "outcome": "Unverified",
+      "evidence": [
+        "screenshots/attempt-001/criterion-2-initial-e03cdd39-2c13-4dd5-a613-f08991e37d3e.png",
+        "screenshots/attempt-001/criterion-2-final-25b355ce-5ccd-4dd8-821e-44bd7fa4447b.png"
+      ],
+      "steps_taken": [
+        "Restarted at launcher and opened GIS with the existing Beacons layer.",
+        "Compared the visible Operational side-panel indicator and label with the legend; did not establish a complete status, marker and cluster comparison."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.59",
+      "testedAt": "2026-12-17T17:11:06Z",
+      "reason": "The visible Operational side-panel indicators and legend are green and labelled Operational. The marker, other status comparisons and cluster severity were not reconciled in a bounded dataset; this does not establish all required mappings.",
+      "coverageChecks": [
+        {
+          "assertion": "Operational side-panel indicator agrees with legend",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-2-final-25b355ce-5ccd-4dd8-821e-44bd7fa4447b.png"
+          ]
+        },
+        {
+          "assertion": "Beacon markers match legend labels and colours",
+          "outcome": "Unverified",
+          "evidence": []
+        },
+        {
+          "assertion": "Other represented status indicators match legend",
+          "outcome": "Unverified",
+          "evidence": []
+        },
+        {
+          "assertion": "Cluster severity matches legend",
+          "outcome": "Unverified",
+          "evidence": []
+        }
+      ],
+      "retryClass": "manual"
+    },
+    {
+      "criterion": "With one or more status filters applied and a status hidden from the map, the legend remains visible and continues to show all four statuses and their colours.",
+      "outcome": "Passed",
+      "evidence": [
+        "screenshots/attempt-001/criterion-3-initial-3ef46c51-5ef0-4b98-bd58-803f40c8c591.png",
+        "screenshots/attempt-001/criterion-3-before-92acb803-142b-496f-b5a2-8c757b6db810.png",
+        "screenshots/attempt-001/criterion-3-final-6673a3a6-fef2-4dc0-9efe-5a006d0730a6.png"
+      ],
+      "steps_taken": [
+        "Restarted at launcher and opened GIS with Beacons selected.",
+        "Captured the green Operational marker and all four entries; activated Hide Operational and observed that marker disappear while all four labels and colours remained; restored Show Operational."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.59",
+      "testedAt": "2026-12-17T17:11:56Z",
+      "reason": "Operational was hidden via the existing legend control; its map marker disappeared while all four legend entries remained. Operational was restored.",
+      "coverageChecks": [
+        {
+          "assertion": "A status is hidden from the map",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-3-before-92acb803-142b-496f-b5a2-8c757b6db810.png",
+            "screenshots/attempt-001/criterion-3-final-6673a3a6-fef2-4dc0-9efe-5a006d0730a6.png"
+          ]
+        },
+        {
+          "assertion": "Legend remains visible with all four status labels and colours",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-3-final-6673a3a6-fef2-4dc0-9efe-5a006d0730a6.png"
+          ]
+        }
+      ]
+    },
+    {
+      "criterion": "Each legend entry identifies its status by its text label as well as its colour.",
+      "outcome": "Passed",
+      "evidence": [
+        "screenshots/attempt-001/criterion-4-initial-ee532ce1-d853-402b-9d1f-bbc230628d63.png",
+        "screenshots/attempt-001/criterion-4-final-58e82665-abf9-4e3d-bb94-917d174cf362.png"
+      ],
+      "steps_taken": [
+        "Restarted at launcher and opened GIS with the existing Beacons layer.",
+        "Inspected the legend labels and their adjacent coloured markers."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.59",
+      "testedAt": "2026-12-17T17:12:28Z",
+      "reason": "All four visible legend entries include text labels alongside coloured symbols.",
+      "coverageChecks": [
+        {
+          "assertion": "Operational has a text label and colour",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-final-58e82665-abf9-4e3d-bb94-917d174cf362.png"
+          ]
+        },
+        {
+          "assertion": "Warning has a text label and colour",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-final-58e82665-abf9-4e3d-bb94-917d174cf362.png"
+          ]
+        },
+        {
+          "assertion": "Alarming has a text label and colour",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-final-58e82665-abf9-4e3d-bb94-917d174cf362.png"
+          ]
+        },
+        {
+          "assertion": "Disabled has a text label and colour",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-4-final-58e82665-abf9-4e3d-bb94-917d174cf362.png"
+          ]
+        }
+      ]
+    },
+    {
+      "criterion": "At supported viewport sizes, the displayed legend does not prevent normal map navigation or point selection.",
+      "outcome": "Unverified",
+      "evidence": [
+        "screenshots/attempt-001/criterion-5-initial-4aee76a5-2c95-4960-b9a1-4d0847ebdc2d.png",
+        "screenshots/attempt-001/criterion-5-before-f5069279-f5bd-4a1a-a007-fd4678986819.png",
+        "screenshots/attempt-001/criterion-5-final-636a6458-8665-4d2c-9db5-6ee20579d332.png"
+      ],
+      "steps_taken": [
+        "Restarted at launcher and opened GIS with Beacons selected.",
+        "Captured the initial map at 1440 × 900, used Zoom out and captured the changed scale and legend. Restored zoom using Zoom in.",
+        "Inspected the Playwright snapshot and map marker DOM; no selectable marker element was exposed."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.59",
+      "testedAt": "2026-12-17T17:13:08Z",
+      "reason": "At 1440 × 900, zoom out changed the map while the legend remained visible. The map marker is rendered in a canvas and was not exposed as a selectable element in the Playwright snapshot; point selection was not demonstrated. The supplied source does not specify the supported viewport sizes, so their full range was not established.",
+      "coverageChecks": [
+        {
+          "assertion": "Normal map navigation with legend displayed",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-001/criterion-5-before-f5069279-f5bd-4a1a-a007-fd4678986819.png",
+            "screenshots/attempt-001/criterion-5-final-636a6458-8665-4d2c-9db5-6ee20579d332.png"
+          ]
+        },
+        {
+          "assertion": "Point selection with legend displayed",
+          "outcome": "Unverified",
+          "evidence": []
+        },
+        {
+          "assertion": "Behaviour across supported viewport sizes",
+          "outcome": "Unverified",
+          "evidence": []
+        }
+      ],
+      "retryClass": "criteria"
+    }
+  ],
+  "conciseReport": "## TEST2-96\nThe Beacon legend was visible with four labelled status colours. Its status entries were interactive, contrary to the non-interactive requirement. Status comparisons and point selection across supported viewport sizes remain unverified.",
+  "reportPath": "",
+  "evidenceFolder": ".agent-staging\\handoff-TEST2-96-test-attempt-001\\screenshots",
+  "noOp": false,
+  "reason": "Testing completed with a directly observed legend interaction and explicitly bounded evidence gaps.",
+  "historyAttempt": 1,
+  "recordedAt": "2026-12-17T17:14:52.674Z"
+}
