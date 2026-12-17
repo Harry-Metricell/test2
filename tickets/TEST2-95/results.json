@@ -1,0 +1,72 @@
+[
+  {
+    "criterion": "From the authenticated O2 V4 Dev launcher, open the GIS module and verify that the GIS map canvas and its zoom controls are displayed.",
+    "outcome": "Passed",
+    "testedAt": "2026-12-17T16:30:23Z",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "steps_taken": [
+      "Navigated to the authenticated launcher and captured its GIS card.",
+      "Opened GIS in the same tab; waited for the map to settle and captured the map and zoom controls. Pre-existing Beacons layer was left unchanged."
+    ],
+    "actual_result": "GIS displayed a map canvas and visible zoom-in and zoom-out controls.",
+    "evidence": [
+      "screenshots/attempt-001/criterion-1-initial-0e154e3b-77db-48e3-8408-25293cfa3e4b.png",
+      "screenshots/attempt-001/criterion-1-final-6cf0e3df-1027-4be8-a035-212f9479aea8.png"
+    ],
+    "coverageChecks": [
+      {
+        "assertion": "GIS map canvas is displayed after opening GIS from launcher",
+        "outcome": "Passed",
+        "evidence": [
+          "screenshots/attempt-001/criterion-1-final-6cf0e3df-1027-4be8-a035-212f9479aea8.png"
+        ]
+      },
+      {
+        "assertion": "Zoom in and zoom out controls are displayed",
+        "outcome": "Passed",
+        "evidence": [
+          "screenshots/attempt-001/criterion-1-final-6cf0e3df-1027-4be8-a035-212f9479aea8.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "After opening GIS from the authenticated launcher in the same tab, use browser Back and verify that the launcher is displayed with the GIS module card visible again.",
+    "outcome": "Passed",
+    "testedAt": "2026-12-17T16:31:15Z",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/launcher",
+    "steps_taken": [
+      "Navigated to the authenticated launcher and captured the initial GIS card.",
+      "Opened GIS in the same tab and captured the GIS workspace at /gis.",
+      "Used browser Back and captured the launcher with GIS card visible at /launcher."
+    ],
+    "actual_result": "Browser Back returned to the launcher in the same tab and the GIS module card was visible.",
+    "evidence": [
+      "screenshots/attempt-001/criterion-2-initial-2ed8504c-96e8-45de-8a24-507b09c60295.png",
+      "screenshots/attempt-001/criterion-2-gis-2eabe295-4855-449f-8143-abe2bd1e5898.png",
+      "screenshots/attempt-001/criterion-2-final-2c15fca2-b391-45cf-96a9-7fcd76e01201.png"
+    ],
+    "coverageChecks": [
+      {
+        "assertion": "GIS opens from launcher in the same tab",
+        "outcome": "Passed",
+        "evidence": [
+          "screenshots/attempt-001/criterion-2-initial-2ed8504c-96e8-45de-8a24-507b09c60295.png",
+          "screenshots/attempt-001/criterion-2-gis-2eabe295-4855-449f-8143-abe2bd1e5898.png"
+        ]
+      },
+      {
+        "assertion": "Browser Back returns to launcher with GIS card visible",
+        "outcome": "Passed",
+        "evidence": [
+          "screenshots/attempt-001/criterion-2-gis-2eabe295-4855-449f-8143-abe2bd1e5898.png",
+          "screenshots/attempt-001/criterion-2-final-2c15fca2-b391-45cf-96a9-7fcd76e01201.png"
+        ]
+      }
+    ]
+  }
+]
