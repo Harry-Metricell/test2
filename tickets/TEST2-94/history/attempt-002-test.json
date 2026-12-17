@@ -1,0 +1,310 @@
+{
+  "qaStatus": "Awaiting Evidence Review",
+  "reportPath": "",
+  "testedModule": "Beacons",
+  "ticket": "TEST2-94",
+  "evidenceFolder": ".agent-staging/handoff-TEST2-94-retry-attempt-002/screenshots",
+  "cycleId": "cycle-001",
+  "handoffVersion": "TEST2-94:test_ticket:2:scope-f1f6fb651372",
+  "handoffId": "handoff-TEST2-94-retry-attempt-002",
+  "noOp": false,
+  "conciseReport": "All five checklist criteria passed in the scoped GIS Beacons retest. The full 13-card list and its order returned on clear. The non-default status filter and plotted marker stayed in place. Searching left the report closed; its existing marker action reopened the same Beacon Overview.",
+  "results": [
+    {
+      "reason": "The complete unsearched list contained 13 card identities. The mixed-case partial query returned the one expected match and excluded the other 12. The private DOM comparison pairs the complete baseline with the settled search result.",
+      "browserName": "Google Chrome",
+      "evidence": [
+        "screenshots/attempt-002/criterion-1-initial-441810e1-ab15-4a77-acec-1f0e1d05c223.png",
+        "screenshots/attempt-002/criterion-1-complete-list-before-159808bc-b03f-4395-80dd-ed294c011515.png",
+        "screenshots/attempt-002/criterion-1-final-ae422a09-68de-41a7-9e8e-8770754d45f1.png"
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserVersion": "159.0.8154.59",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "assertion": "Only and all matching names in the complete available list are displayed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-complete-list-before-159808bc-b03f-4395-80dd-ed294c011515.png",
+            "screenshots/attempt-002/criterion-1-final-ae422a09-68de-41a7-9e8e-8770754d45f1.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "Matching ignores letter case",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-final-ae422a09-68de-41a7-9e8e-8770754d45f1.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "A partial name matches without the full name",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-final-ae422a09-68de-41a7-9e8e-8770754d45f1.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-1-list-before.json",
+          "sha256": "e28934c0940f5b373f0b2f43644575e4f2b7e7f4ef35c8d4c97dba19cbba757a",
+          "kind": "dom-observation",
+          "description": "Criterion 1 settled UI observation: list before. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-1-list-after.json",
+          "sha256": "bd91788ff549d07da62b7e8337774182ab074f28aaa8e7521b1abd360fb36f67",
+          "kind": "dom-observation",
+          "description": "Criterion 1 settled UI observation: list after. Beacon identities are hashed."
+        }
+      ],
+      "testedAt": "2026-12-17T13:10:50.7032216Z",
+      "steps_taken": [
+        "Open the launcher, enter GIS, and add Beacons.",
+        "Read all 13 mounted Beacon cards in the side panel, including those below the fold, and calculate the expected name match.",
+        "Enter a mixed-case partial name and compare all returned card identities with the expected matches."
+      ],
+      "criterion": "Given the Beacon side-panel list has loaded, when a user enters text in the name search field, then only currently available Beacons whose names contain the entered text are displayed, with matching independent of letter casing and without requiring the full name.",
+      "outcome": "Passed",
+      "testedModule": "Beacons"
+    },
+    {
+      "reason": "The panel displayed “No Beacons match your search” and contained zero Beacon cards. Editing the same field to a matching query returned a card.",
+      "browserName": "Google Chrome",
+      "evidence": [
+        "screenshots/attempt-002/criterion-2-initial-5da1052f-5e54-44b7-bd67-b711e53eefe5.png",
+        "screenshots/attempt-002/criterion-2-empty-state-d75a6bea-d93e-4935-bd47-9acbdad73e69.png",
+        "screenshots/attempt-002/criterion-2-final-d13cf199-4ee7-4ad0-b232-601555ad8623.png"
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserVersion": "159.0.8154.59",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "assertion": "An unmatched query returns no cards and an empty-state message",
+          "evidence": [
+            "screenshots/attempt-002/criterion-2-empty-state-d75a6bea-d93e-4935-bd47-9acbdad73e69.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "The same search field remains editable and returns matches",
+          "evidence": [
+            "screenshots/attempt-002/criterion-2-empty-state-d75a6bea-d93e-4935-bd47-9acbdad73e69.png",
+            "screenshots/attempt-002/criterion-2-final-d13cf199-4ee7-4ad0-b232-601555ad8623.png"
+          ]
+        }
+      ],
+      "testedAt": "2026-12-17T14:36:16.7051412Z",
+      "steps_taken": [
+        "Open the launcher, enter GIS, and add Beacons.",
+        "Enter an unmatched search string, inspect the empty state, and replace it with a matching string."
+      ],
+      "criterion": "Given the currently available Beacon list contains no name matching the entered search text, when the search is applied, then no Beacon cards are displayed and the search field remains usable.",
+      "outcome": "Passed",
+      "testedModule": "Beacons"
+    },
+    {
+      "reason": "The partial query narrowed the list to one card. Clearing the query restored all 13 baseline identities in the same order, including the cards below the visible viewport.",
+      "browserName": "Google Chrome",
+      "evidence": [
+        "screenshots/attempt-002/criterion-3-initial-6a7ae991-8838-4fd0-ac34-cf4f6daa6146.png",
+        "screenshots/attempt-002/criterion-3-baseline-e9fb92ab-0cd0-4ca4-90e5-51ddda00f2a9.png",
+        "screenshots/attempt-002/criterion-3-searched-d132cb3e-6dbb-4ea3-a660-cfd4d4753468.png",
+        "screenshots/attempt-002/criterion-3-final-31113f9b-d258-4073-83f0-76021e8c3f37.png"
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserVersion": "159.0.8154.59",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "assertion": "Clearing restores all available Beacon cards",
+          "evidence": [
+            "screenshots/attempt-002/criterion-3-baseline-e9fb92ab-0cd0-4ca4-90e5-51ddda00f2a9.png",
+            "screenshots/attempt-002/criterion-3-searched-d132cb3e-6dbb-4ea3-a660-cfd4d4753468.png",
+            "screenshots/attempt-002/criterion-3-final-31113f9b-d258-4073-83f0-76021e8c3f37.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-3-before.json",
+          "sha256": "15e674011229d602ebafecbb1ff9fd9d78ab9e7a96248e489b0d2b309986aec4",
+          "kind": "dom-observation",
+          "description": "Criterion 3 settled UI observation: before. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-3-after.json",
+          "sha256": "8461324efb1a6f278bf86df90261c30f47cf8e25825eee058dd333bf165951b3",
+          "kind": "dom-observation",
+          "description": "Criterion 3 settled UI observation: after. Beacon identities are hashed."
+        }
+      ],
+      "testedAt": "2026-12-17T12:49:22.9049460Z",
+      "steps_taken": [
+        "Open the launcher, enter GIS, and add Beacons.",
+        "Record all 13 mounted cards in their displayed order, then search for a partial name.",
+        "Clear the search and reconcile all restored card identities and ordering against the baseline."
+      ],
+      "criterion": "Given a search is applied to the Beacon side-panel list, when the user clears the search text and the list refreshes, then all currently available Beacons are displayed again.",
+      "outcome": "Passed",
+      "testedModule": "Beacons"
+    },
+    {
+      "reason": "The applied group and profile selections remained All, and Disabled stayed excluded. The plotted Beacon stayed in the same position at the 50 m scale even though its card was excluded by the name search. The two matching cards kept their baseline relative order, the sort stayed Status and Favourites stayed at zero.",
+      "browserName": "Google Chrome",
+      "evidence": [
+        "screenshots/attempt-002/criterion-4-initial-a8789e30-b9c2-48a4-8aa7-859769f9a392.png",
+        "screenshots/attempt-002/criterion-4-filters-active-before-db60dfc6-fcf2-45b9-a1ad-49f91e221ba8.png",
+        "screenshots/attempt-002/criterion-4-centred-before-99a025a8-0c49-438f-b16b-8b79fbdb9122.png",
+        "screenshots/attempt-002/criterion-4-markers-after-25b56d8b-c9d0-41d8-aace-ada7d92ac235.png",
+        "screenshots/attempt-002/criterion-4-filters-after-a32ca49c-7a5e-434d-881e-2f7bea332b4c.png",
+        "screenshots/attempt-002/criterion-4-final-871afcf2-e749-4ef2-8ae9-045ce409c99b.png"
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserVersion": "159.0.8154.59",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "assertion": "Map extent and zoom remain unchanged",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-centred-before-99a025a8-0c49-438f-b16b-8b79fbdb9122.png",
+            "screenshots/attempt-002/criterion-4-markers-after-25b56d8b-c9d0-41d8-aace-ada7d92ac235.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "The plotted Beacon marker remains visible and stationary",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-centred-before-99a025a8-0c49-438f-b16b-8b79fbdb9122.png",
+            "screenshots/attempt-002/criterion-4-markers-after-25b56d8b-c9d0-41d8-aace-ada7d92ac235.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "Group, profile and applied status filters remain unchanged",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-filters-active-before-db60dfc6-fcf2-45b9-a1ad-49f91e221ba8.png",
+            "screenshots/attempt-002/criterion-4-filters-after-a32ca49c-7a5e-434d-881e-2f7bea332b4c.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "Search preserves the order of the matching cards and the sort setting",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-centred-before-99a025a8-0c49-438f-b16b-8b79fbdb9122.png",
+            "screenshots/attempt-002/criterion-4-markers-after-25b56d8b-c9d0-41d8-aace-ada7d92ac235.png",
+            "screenshots/attempt-002/criterion-4-final-871afcf2-e749-4ef2-8ae9-045ce409c99b.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "Favourites remain unchanged",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-centred-before-99a025a8-0c49-438f-b16b-8b79fbdb9122.png",
+            "screenshots/attempt-002/criterion-4-markers-after-25b56d8b-c9d0-41d8-aace-ada7d92ac235.png",
+            "screenshots/attempt-002/criterion-4-final-871afcf2-e749-4ef2-8ae9-045ce409c99b.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-4-active-config-before.json",
+          "sha256": "f5c1f8e4854a558cbe9b884986092a9cc3d9d5628f1359da162cb2687b14a7d0",
+          "kind": "dom-observation",
+          "description": "Criterion 4 settled UI observation: active config before. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-centred-baseline-t.json",
+          "sha256": "4f196de140637ab65b8086c4a3e2369b82d4f67b3d41901e030156c7690da17c",
+          "kind": "dom-observation",
+          "description": "Criterion 4 settled UI observation: centred baseline t. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-centred-final.json",
+          "sha256": "96e08f120ee8cb3fd7a91e13e9d148e5480de30a899d3ddd758c1b3230218f13",
+          "kind": "dom-observation",
+          "description": "Criterion 4 settled UI observation: centred final. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-active-config-after.json",
+          "sha256": "94fcb02f767d792586e04f7d81dd694f36800019e039afbe1e85054dab9e7f36",
+          "kind": "dom-observation",
+          "description": "Criterion 4 settled UI observation: active config after. Beacon identities are hashed."
+        }
+      ],
+      "testedAt": "2026-12-17T12:57:45.5772291Z",
+      "steps_taken": [
+        "Open the launcher, enter GIS, and add a temporary Beacons layer.",
+        "Exclude Disabled in the layer's statuses, then record the applied group, profile and status selections.",
+        "Centre the map on an existing plotted Beacon and record the current map, results, order and favourites.",
+        "Search for a term matching two other cards, then compare the map, filter settings, search order and favourites with the baseline."
+      ],
+      "criterion": "Given the Beacon side-panel list has loaded with its current map view, active group/profile/status filters, list sorting and favourites, when the user searches by name and results are displayed, then the map extent, zoom, markers, active filters, list sorting and favourites remain unchanged.",
+      "outcome": "Passed",
+      "testedModule": "Beacons"
+    },
+    {
+      "reason": "Typing the search did not open a report. The original marker still opened the report for the same Beacon, with the Overview view, date controls and view selector visible before and after searching. The report contents were outside this check.",
+      "browserName": "Google Chrome",
+      "evidence": [
+        "screenshots/attempt-002/criterion-5-initial-fbb63cc9-1baf-4d72-bc95-003d6d41686a.png",
+        "screenshots/attempt-002/criterion-5-baseline-report-6368ddfd-394a-4f3a-84ab-b861d8400c59.png",
+        "screenshots/attempt-002/criterion-5-search-no-report-d52f432c-6ed6-463a-96f3-f5a4f9409da0.png",
+        "screenshots/attempt-002/criterion-5-final-5de18872-ad1a-493c-b105-25fc0796a907.png"
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserVersion": "159.0.8154.59",
+      "coverageChecks": [
+        {
+          "outcome": "Passed",
+          "assertion": "Entering a list search does not open a report",
+          "evidence": [
+            "screenshots/attempt-002/criterion-5-search-no-report-d52f432c-6ed6-463a-96f3-f5a4f9409da0.png"
+          ]
+        },
+        {
+          "outcome": "Passed",
+          "assertion": "The same marker still opens the same Beacon report",
+          "evidence": [
+            "screenshots/attempt-002/criterion-5-baseline-report-6368ddfd-394a-4f3a-84ab-b861d8400c59.png",
+            "screenshots/attempt-002/criterion-5-final-5de18872-ad1a-493c-b105-25fc0796a907.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-5-baseline-report.json",
+          "sha256": "4976f8d48819cfdad5a33f427f70831fc9adc42258d1867a694a2c67dd5018ef",
+          "kind": "dom-observation",
+          "description": "Criterion 5 settled UI observation: baseline report. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-5-report-after-search.json",
+          "sha256": "4fbc2e59cf167d757c1d4ddf7479477ffd718cd44a6ff5cc35f8d7d9ef039856",
+          "kind": "dom-observation",
+          "description": "Criterion 5 settled UI observation: report after search. Beacon identities are hashed."
+        },
+        {
+          "path": "supporting/attempt-002/criterion-5-report-reopened.json",
+          "sha256": "80c0083cdda28655d857c0ca1792685ceea0de74c5378d46c94d5831b8b38f0f",
+          "kind": "dom-observation",
+          "description": "Criterion 5 settled UI observation: report reopened. Beacon identities are hashed."
+        }
+      ],
+      "testedAt": "2026-12-17T13:07:56.1473772Z",
+      "steps_taken": [
+        "Open the launcher, enter GIS, and add Beacons.",
+        "Centre the map on a visible Beacon through its card and open the existing report from its plotted marker.",
+        "Close the report and search for a different Beacon name. Verify the report stays closed.",
+        "Click the original plotted marker again and confirm the same Beacon report and Overview controls open."
+      ],
+      "criterion": "Given a Beacon can be opened in its report from the GIS map, when the user searches the Beacon side-panel list by name, then the search does not open a report and the existing report action still opens the report for the same Beacon.",
+      "outcome": "Passed",
+      "testedModule": "Beacons"
+    }
+  ],
+  "reason": "Completed the corrected retest in GIS. Removed the test-created Beacons layers and cleared the temporary catalogue search. Private support contains hashed card identities.",
+  "historyAttempt": 2,
+  "recordedAt": "2026-12-17T14:37:51.850Z"
+}
