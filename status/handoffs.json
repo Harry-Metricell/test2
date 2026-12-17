@@ -1,5 +1,28 @@
 {
   "schema": "v4-qa-handoffs.v1",
-  "generatedAt": "2026-12-17T11:09:17.108+0000",
-  "handoffs": []
+  "generatedAt": "2026-12-17T12:25:00.524Z",
+  "handoffs": [
+    {
+      "handoffId": "handoff-TEST2-94-retry-attempt-002",
+      "handoffVersion": "TEST2-94:test_ticket:2:scope-f1f6fb651372",
+      "attempt": 2,
+      "action": "test_ticket",
+      "brief": "docs/briefs/qa-testing.md",
+      "owner": "ticket-tester",
+      "ticket": "TEST2-94",
+      "inputs": {
+        "criteria": "tickets/TEST2-94/criteria.md",
+        "ticketJson": "tickets/TEST2-94/ticket.json",
+        "status": "tickets/TEST2-94/status.json",
+        "evidenceFolder": "TEST2-94/screenshots/attempt-002",
+        "testingContext": "config/testing-context/TEST2-94.json"
+      },
+      "expectedOutput": {
+        "path": "tickets/TEST2-94/results.json",
+        "schema": "v4-qa-test-result.v1"
+      },
+      "cycleId": "cycle-001",
+      "evidenceCoverageVersion": 1
+    }
+  ]
 }

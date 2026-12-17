@@ -4,9 +4,9 @@
 
 - Jira status: READY FOR TESTING
 - QA outcome: Unverified
-- Workflow state: Blocked
+- Workflow state: Retry Queued
 - Action owner: Coordinator
-- Next action: Manual review required; final evidence report published
+- Next action: Retry 1/1 queued; coordinator will start tester
 - Jira: https://metricell.atlassian.net/browse/TEST2-94
 
 ## Acceptance Criteria

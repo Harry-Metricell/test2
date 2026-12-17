@@ -2,14 +2,15 @@
   "cycleId": "cycle-001",
   "ticket": "TEST2-94",
   "jiraStatus": "READY FOR TESTING",
-  "qaStatus": "Blocked",
+  "qaStatus": "Ready for Testing",
   "status": "READY FOR TESTING",
-  "retries": 0,
+  "retries": 1,
   "retryLimit": 1,
   "testAttempts": 1,
   "criteriaVerified": true,
-  "blockedStage": "reviewed",
+  "blockedStage": null,
   "qaOutcome": "Unverified",
-  "workflowState": "Blocked",
-  "nextAction": "Manual review required; final evidence report published"
+  "workflowState": "Retry Queued",
+  "nextAction": "Create retry handoff",
+  "updatedAt": "2026-12-17T12:25:00.524Z"
 }
