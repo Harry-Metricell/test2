@@ -6,7 +6,7 @@
   "collectionCheckedHour": "2026-12-17T11:00:00.000Z",
   "collectionStatus": "partial_source_access",
   "measurementWindowDays": 14,
-  "observedThrough": "2026-12-17T09:17:01.759Z",
+  "observedThrough": "2026-12-17T11:13:45.335Z",
   "tickets": {
     "TEST2-87": {
       "measuredChats": 1,
@@ -62,6 +62,21 @@
           "output_tokens": 1682,
           "reasoning_output_tokens": 0,
           "total_tokens": 692549
+        }
+      }
+    },
+    "TEST2-94": {
+      "measuredChats": 1,
+      "unavailableChats": 0,
+      "roles": {
+        "criteria-conversion": {
+          "measuredChats": 1,
+          "unavailableChats": 0,
+          "input_tokens": 246507,
+          "cached_input_tokens": 222103,
+          "output_tokens": 501,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 247008
         }
       }
     }
