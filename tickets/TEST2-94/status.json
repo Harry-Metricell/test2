@@ -12,5 +12,16 @@
   "qaOutcome": "Passed",
   "workflowState": "READY FOR TESTING",
   "nextAction": "QA review complete",
-  "updatedAt": "2026-12-17T12:25:00.524Z"
+  "updatedAt": "2026-12-17T12:25:00.524Z",
+  "guideImpact": {
+    "schema": "v4-user-guide-impact.v1",
+    "ticket": "TEST2-94",
+    "cycleId": "cycle-001",
+    "handoffId": "handoff-TEST2-94-guide-impact",
+    "handoffVersion": "TEST2-94:guide_impact_assessment:2:scope-f1f6fb651372",
+    "decision": "not_needed",
+    "affectedSection": "",
+    "reason": "Private guide impact assessed",
+    "assessedAt": "2026-12-17T14:52:58.267Z"
+  }
 }
