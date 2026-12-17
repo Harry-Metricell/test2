@@ -946,6 +946,18 @@ if (publication.staleArchived) {
   process.exit(0);
 }
 log('published', { ticket: key, handoffId: output.handoffId, ...publication });
+if (privateGuide) {
+  const pending = path.join(path.dirname(privateGuide.live), 'sharepoint-pending.json');
+  const temporary = `${pending}.${process.pid}.tmp`;
+  try {
+    writeJson(temporary, { ticket: key, cycleId: selectedCycle, handoffId: output.handoffId,
+      handoffVersion: output.handoffVersion, sourceSha256: fileSha256(privateGuide.live) });
+    fs.renameSync(temporary, pending);
+    log('sharepoint_guide_pending', { ticket: key, handoffId: output.handoffId });
+  } catch (error) {
+    log('sharepoint_guide_pending_failed', { ticket: key, error: error.message });
+  }
+}
 const cleaned = cleanupRun(run, directFile);
 fs.rmSync(publisherIndex, { force: true });
 console.log(JSON.stringify({ ticket: key, changedFiles: publication.noOp ? [] : changed, published: true, noOp: publication.noOp, cleaned, cleanupPath: run }));

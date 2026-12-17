@@ -59,6 +59,12 @@ All worker output and Playwright PNGs share `.agent-staging`. A test publication
 checks referenced PNGs and their permanent copies before publishing test status.
 Changing MCP configuration requires restarting the app to reload the browser server.
 
+## SharePoint user guide
+
+Private guide builds keep section indexes and update receipts in the local Word master. After the GitHub receipt is confirmed, the publisher writes `sharepoint-pending.json` beside the private master. The coordinator exports a reader copy, strips those markers, builds links for all numbered headings and appendices, and renders twice to check and cache the contents page numbers. The coordinator replaces the configured Word item with the SharePoint connector after checking its current content tag. See [SharePoint guide handoff](briefs/references/coordinator-sharepoint-guide.md).
+
+For a new publisher machine, transfer the private master and its `sharepoint-target.json` via an approved private transfer. The local target file records the exact `driveId`, `folderId`, `itemId`, last confirmed SharePoint `contentTag` and matching master `sourceSha256`. Keep these records and exported copies out of Git. Connect SharePoint in the coordinator environment so it can read and replace that existing item. If a colleague has edited the shared file, reconcile the edit with the private master and confirm its version before resuming automated replacement.
+
 ## Regression check
 
 Local disposable Git remote; no GitHub writes. Set `TEST2_GIT` to an available Git executable first:
