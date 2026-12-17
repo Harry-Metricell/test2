@@ -1,27 +1,5 @@
 {
   "schema": "v4-qa-handoffs.v1",
   "generatedAt": "2026-12-17T12:25:00.524Z",
-  "handoffs": [
-    {
-      "handoffId": "handoff-TEST2-94-guide-impact",
-      "handoffVersion": "TEST2-94:guide_impact_assessment:2:scope-f1f6fb651372",
-      "action": "guide_impact_assessment",
-      "brief": "docs/briefs/user-guide-impact.md",
-      "owner": "guide-impact-assessor",
-      "ticket": "TEST2-94",
-      "inputs": {
-        "ticketJson": "tickets/TEST2-94/ticket.json",
-        "generated": "status/generated/TEST2-94.json",
-        "review": "tickets/TEST2-94/review.json",
-        "report": "tickets/TEST2-94/report.md",
-        "policy": "config/user-guide-impact-policy.json",
-        "testingContext": "config/testing-context/TEST2-94.json"
-      },
-      "expectedOutput": {
-        "path": "tickets/TEST2-94/guide-impact.json",
-        "schema": "v4-user-guide-impact.v1"
-      },
-      "cycleId": "cycle-001"
-    }
-  ]
+  "handoffs": []
 }
