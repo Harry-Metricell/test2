@@ -6,14 +6,12 @@
     "handoffs": 1,
     "byWorkflowState": {
       "Blocked": 9,
-      "Ready": 1,
-      "Retry Queued": 1,
+      "Ready": 2,
       "To Do": 1
     },
     "byQaOutcome": {
       "Blocked": 8,
-      "Passed": 3,
-      "Unverified": 1
+      "Passed": 4
     }
   },
   "policy": {
@@ -148,17 +146,17 @@
       "cycleId": "cycle-001",
       "summary": "Search Beacon List",
       "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Retry Queued",
-      "qaStatus": "Ready for Testing",
-      "qaOutcome": "Unverified",
+      "workflowState": "Ready",
+      "qaStatus": "Awaiting Evidence Review",
+      "qaOutcome": "Passed",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Retry 1/1 queued; coordinator will start tester",
+      "nextAction": "Create final evidence review handoff",
       "updatedAt": "2026-12-17T12:25:00.524Z",
       "retries": 1,
       "retryLimit": 1,
-      "testAttempts": 1,
+      "testAttempts": 2,
       "reportAvailable": true,
       "editableReportAvailable": true,
       "retryLabel": "Retry 1/1"
