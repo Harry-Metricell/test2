@@ -3,10 +3,10 @@
   "coverage": "partial",
   "includesCoordinator": false,
   "aggregation": "retained_measured_history",
-  "collectionCheckedHour": "2026-12-18T08:00:00.000Z",
+  "collectionCheckedHour": "2026-12-18T09:00:00.000Z",
   "collectionStatus": "partial_source_access",
   "measurementWindowDays": 14,
-  "observedThrough": "2026-12-17T17:19:46.349Z",
+  "observedThrough": "2026-12-18T09:03:28.096Z",
   "tickets": {
     "TEST2-87": {
       "measuredChats": 1,
@@ -150,7 +150,7 @@
       }
     },
     "TEST2-96": {
-      "measuredChats": 4,
+      "measuredChats": 5,
       "unavailableChats": 0,
       "roles": {
         "criteria-conversion": {
@@ -179,6 +179,15 @@
           "output_tokens": 11609,
           "reasoning_output_tokens": 1020,
           "total_tokens": 7794174
+        },
+        "user-guide-impact": {
+          "measuredChats": 1,
+          "unavailableChats": 0,
+          "input_tokens": 644094,
+          "cached_input_tokens": 598503,
+          "output_tokens": 1971,
+          "reasoning_output_tokens": 347,
+          "total_tokens": 646065
         }
       }
     }
