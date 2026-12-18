@@ -4,7 +4,7 @@ Create exactly one concise, evidence-backed guide update for the selected `guide
 
 ## Select and verify
 
-Use the GitHub connector to read `status/handoffs.json` on live `main` before inspecting the Desktop checkout. Confirm the supplied handoff ID, ticket, action, and `handoffVersion` are still live. Only a successful live connector read that confirms the handoff is absent or changed permits a chat-only no-op. If the connector is unavailable after two attempts, return `github_handoff_unverified` in chat and stage nothing. A missing or older Desktop row is a sync issue, never evidence that the handoff is gone.
+Use the GitHub connector to read `status/handoffs.json` on live `main` in `Harry-Metricell/test2` before inspecting the Desktop checkout. Use `Harry-Metricell/test2` for the remaining GitHub reads in this handoff. Confirm the supplied handoff ID, ticket, action, and `handoffVersion` are still live. Only a successful live connector read that confirms the handoff is absent or changed permits a chat-only no-op. If the connector is unavailable after two attempts, return `github_handoff_unverified` in chat and stage nothing. A missing or older Desktop row is a sync issue, never evidence that the handoff is gone.
 
 Read the listed `ticket.json`, generated ticket projection, passed `review.json`, `report.md`, `results.json`, `guide-impact.json`, `status/guide-updates.json`, `config/user-guide-plan.json`, and both user-guide policy files. In legacy mode, read the selected indexed amendment section and its `guide-update.json` from the same verified repository revision.
 
