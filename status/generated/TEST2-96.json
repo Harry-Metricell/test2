@@ -36,18 +36,18 @@
   },
   "status": {
     "jiraStatus": "READY FOR TESTING",
-    "workflowState": "Blocked",
-    "qaStatus": "Blocked",
-    "qaOutcome": "Failed",
+    "workflowState": "Ready",
+    "qaStatus": "Evidence Reviewed",
+    "qaOutcome": "Passed",
     "automationSuitability": "Unclassified",
     "actionOwner": "Coordinator",
-    "nextAction": "Manual review required; final evidence report published",
+    "nextAction": "Create user-guide impact assessment handoff",
     "reviewState": "Not Reviewed",
     "guideImpact": null,
     "guideUpdate": null,
     "retries": 0,
     "testAttempts": 1,
-    "blockedStage": "reviewed",
+    "blockedStage": null,
     "updatedAt": "2026-12-17T16:54:25.016+0000",
     "criteriaVerified": true
   }

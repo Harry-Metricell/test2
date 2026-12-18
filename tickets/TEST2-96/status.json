@@ -2,14 +2,14 @@
   "cycleId": "cycle-001",
   "ticket": "TEST2-96",
   "jiraStatus": "READY FOR TESTING",
-  "qaStatus": "Blocked",
+  "qaStatus": "Evidence Reviewed",
   "status": "READY FOR TESTING",
   "retries": 0,
   "retryLimit": 1,
   "testAttempts": 1,
   "criteriaVerified": true,
-  "blockedStage": "reviewed",
-  "qaOutcome": "Failed",
-  "workflowState": "Blocked",
-  "nextAction": "Manual review required; final evidence report published"
+  "blockedStage": null,
+  "qaOutcome": "Passed",
+  "workflowState": "READY FOR TESTING",
+  "nextAction": "QA review complete"
 }

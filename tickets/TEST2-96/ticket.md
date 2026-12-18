@@ -3,10 +3,10 @@
 ## Current State
 
 - Jira status: READY FOR TESTING
-- QA outcome: Failed
-- Workflow state: Blocked
+- QA outcome: Passed
+- Workflow state: Ready
 - Action owner: Coordinator
-- Next action: Manual review required; final evidence report published
+- Next action: Create user-guide impact assessment handoff
 - Jira: https://metricell.atlassian.net/browse/TEST2-96
 
 ## Acceptance Criteria

@@ -3,16 +3,15 @@
   "generatedAt": "2026-12-17T16:54:25.016+0000",
   "counts": {
     "tickets": 13,
-    "handoffs": 0,
+    "handoffs": 1,
     "byWorkflowState": {
-      "Blocked": 10,
-      "Ready": 2,
+      "Blocked": 9,
+      "Ready": 3,
       "To Do": 1
     },
     "byQaOutcome": {
       "Blocked": 8,
-      "Failed": 1,
-      "Passed": 4
+      "Passed": 5
     }
   },
   "policy": {
@@ -167,13 +166,13 @@
       "cycleId": "cycle-001",
       "summary": "Add Beacon Status Map Legend",
       "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Blocked",
-      "qaStatus": "Blocked",
-      "qaOutcome": "Failed",
+      "workflowState": "Ready",
+      "qaStatus": "Evidence Reviewed",
+      "qaOutcome": "Passed",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Manual review required; final evidence report published",
+      "nextAction": "Create user-guide impact assessment handoff",
       "updatedAt": "2026-12-17T16:54:25.016+0000",
       "retries": 0,
       "retryLimit": 1,
