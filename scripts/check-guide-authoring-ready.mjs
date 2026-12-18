@@ -1,17 +1,21 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { firstCycle } from './testing-cycle.mjs';
 
 // This is a Desktop readiness check. GitHub remains the queue authority.
 export function guideAuthoringReady(queue, handoffId, handoffVersion) {
-  const matches = /^handoff-(TEST2-\d+)-(cycle-\d+)-guide-update$/.exec(handoffId);
-  if (!matches || !handoffVersion.startsWith(`${matches[1]}:${matches[2]}:guide_update_authoring:`)) {
+  const matches = /^handoff-(TEST2-\d+)(?:-(cycle-\d+))?-guide-update$/.exec(handoffId);
+  if (!matches) throw new Error('Expected the exact live guide authoring ID and version');
+  const [, ticket, scopedCycle] = matches;
+  const versionPrefix = scopedCycle ? `${ticket}:${scopedCycle}:` : `${ticket}:`;
+  if (!handoffVersion.startsWith(`${versionPrefix}guide_update_authoring:`)) {
     throw new Error('Expected the exact live guide authoring ID and version');
   }
   if (queue?.schema !== 'v4-qa-handoffs.v1' || !Array.isArray(queue.handoffs)) {
     throw new Error('Desktop queue is unreadable or invalid');
   }
-  const [, ticket, cycleId] = matches;
+  const cycleId = scopedCycle || firstCycle;
   const sameId = queue.handoffs.filter(handoff => handoff?.handoffId === handoffId);
   return sameId.length === 1 && sameId.every(handoff =>
     handoff.handoffVersion === handoffVersion && handoff.ticket === ticket &&
