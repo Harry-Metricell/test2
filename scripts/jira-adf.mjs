@@ -19,16 +19,21 @@ export function flattenAdf(node, parentType = '') {
 
 /** Extract the Jira acceptance-criteria section from its flattened description. */
 export function acceptanceCriteria(descriptionText) {
-  const marker = /Acceptance Criteria:\s*/i.exec(descriptionText);
-  if (marker) {
-    const afterMarker = descriptionText
-      .slice(marker.index + marker[0].length)
-      .split(/\n+/)
-      .map((line) => line.replace(/\\n/g, '\n').replace(/^[-*]\s*/, '').trim())
-      .filter(Boolean);
-    // Later editorial/workflow sections are context, not product assertions.
-    const end = afterMarker.findIndex((line) => /^(?:#{1,6}\s*)?(?:Object Change List|User Documentation|Documentation(?: Notes)?|Guide(?: Update| Notes)?|Notes|Out of Scope|Implementation Notes)\s*:/i.test(line));
-    return end === -1 ? afterMarker : afterMarker.slice(0, end);
+  const lines = descriptionText.replace(/\\n/g, '\n').split(/\r?\n/);
+  const headingText = (line) => line.trim().replace(/^#{1,6}\s+/, '').replace(/[*_]+/g, '');
+  const heading = /^(?:#{1,6}\s+)?(?:\*{1,2}|_{1,2})?Acceptance (?:Criteria|Criterion)(?:\*{1,2}|_{1,2})?(?:\s*:(?:\*{1,2}|_{1,2})?\s*(.*))?$/i;
+  const start = lines.findIndex((line) => heading.test(line.trim()));
+  if (start !== -1) {
+    const first = heading.exec(lines[start].trim())[1] || '';
+    const criteria = first ? [first] : [];
+    for (const line of lines.slice(start + 1)) {
+      const text = line.trim();
+      if (/^(?:#{1,6}\s+|(?:-{3,}|\*{3,}|_{3,})$)/.test(text)
+          || /^(?:Object Change List|User Documentation|Documentation(?: Notes)?|Guide(?: Update| Notes)?|Notes|Out of Scope|Implementation Notes|Merge Requests)(?:\s*:.*)?$/i.test(headingText(text))) break;
+      const item = text.replace(/^(?:(?:[-*+]|\d+[.)])\s+)(?:\[[ xX]\]\s+)?/, '');
+      if (item) criteria.push(item);
+    }
+    return criteria;
   }
 
   const concise = descriptionText.replace(/\s+/g, ' ').trim();

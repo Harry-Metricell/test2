@@ -50,3 +50,30 @@ test('documentation workflow notes after acceptance criteria are not browser che
   ]);
 });
 
+
+test('explicit acceptance criteria take priority over surrounding ticket prose', () => {
+  const description = [
+    'Provide a non-interactive legend.',
+    '## **Acceptance Criteria**',
+    '',
+    '1. The full legend stays visible when a status is hidden.',
+    '2. Each status has its text label as well as its colour.',
+    '',
+    '---',
+    '**Object Change List**',
+    'Update the documentation.',
+  ].join('\n');
+  assert.deepEqual(acceptanceCriteria(description), [
+    'The full legend stays visible when a status is hidden.',
+    'Each status has its text label as well as its colour.',
+  ]);
+});
+
+test('inline criteria labels work and descriptive prose remains a fallback', () => {
+  assert.deepEqual(acceptanceCriteria('Acceptance Criteria: The legend stays visible.'), [
+    'The legend stays visible.',
+  ]);
+  assert.deepEqual(acceptanceCriteria('The legend must display a text label.'), [
+    'The legend must display a text label.',
+  ]);
+});
