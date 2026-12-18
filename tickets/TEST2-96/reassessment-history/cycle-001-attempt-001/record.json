@@ -1,0 +1,13 @@
+{
+  "ticket": "TEST2-96",
+  "cycleId": "cycle-001",
+  "attempt": 1,
+  "sourceTicket": "VM2ST-68",
+  "reassessedAt": "2026-12-18T08:54:05.840792+00:00",
+  "priorPublicationRef": "3cf003f9ddea88036921110833982634da7ffcba",
+  "priorReport": "tickets/TEST2-96/report.pdf",
+  "originalTesterOutput": "tickets/TEST2-96/history/attempt-001-test.json",
+  "assessment": "Use the five numbered acceptance criteria as written in the Jira source.",
+  "criterion5Basis": "Manual acceptance. Browser evidence shows the recorded zoom change.",
+  "evidence": "Previously published screenshot content only; no new browser captures."
+}

@@ -1,7 +1,7 @@
-<!-- Converted from the complete Jira ticket source; each item has a testable starting state, action, and observable result. -->
+<!-- Source: Jira description. Acceptance criteria reproduced verbatim. -->
 
-- [ ] When the Beacon map finishes loading, a persistent, non-interactive legend is visible with the four status labels and marker representations: Operational (green), Warning (yellow), Alarming (red), and Disabled (grey).
-- [ ] For each status represented by a Beacon map marker, side-panel status indicator, or cluster severity, the legend shows the same status label and colour mapping as that representation.
-- [ ] With one or more status filters applied and a status hidden from the map, the legend remains visible and continues to show all four statuses and their colours.
-- [ ] Each legend entry identifies its status by its text label as well as its colour.
-- [ ] At supported viewport sizes, the displayed legend does not prevent normal map navigation or point selection.
+- [ ] Given the Beacon map is displayed, when the map finishes loading, then a visible legend shows Operational, Warning, Alarming, and Disabled with their green, yellow, red, and grey marker representations.
+- [ ] Given a user compares the legend with a Beacon marker, side-panel status indicator, or cluster, when they represent the same status, then the label and colour mapping are consistent.
+- [ ] Given one or more status filters are applied, when a status is hidden from the map, then the full legend remains visible to explain the possible marker statuses.
+- [ ] Given a user cannot distinguish colours, when they view the legend, then each status is identifiable by its text label as well as colour.
+- [ ] Given the map is used at supported viewport sizes, when the legend is displayed, then it does not prevent normal map navigation or point selection.
