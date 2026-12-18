@@ -1,0 +1,218 @@
+[
+  {
+    "criterion": "Given the Beacon list loads with multiple Beacons across statuses and differing status-change times, when no order is chosen, then the list is ordered Alarming, Warning, Operational, Disabled, with the most recently changed Beacon first within each status.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS with its existing Beacons layer and inspected default Status ordering."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-1-initial-4c89ba76-52c2-4c4c-b58c-cd4cf2378e33.png",
+      "screenshots/attempt-001/criterion-1-initial-9dad418a-978b-407a-8629-29aae09bb718.png",
+      "screenshots/attempt-001/criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:27:54Z",
+    "reason": "Only Operational and Disabled records were observed; Alarming and Warning precedence and the complete list were not evidenced by the saved viewport.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Status precedence across Alarming, Warning, Operational and Disabled",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-1-initial-9dad418a-978b-407a-8629-29aae09bb718.png",
+          "screenshots/attempt-001/criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png"
+        ]
+      },
+      {
+        "assertion": "Most recent status change first within each status",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-1-initial-9dad418a-978b-407a-8629-29aae09bb718.png",
+          "screenshots/attempt-001/criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "Given Beacons have differing connection times, when the user selects Last Connection Time and the list updates, then the Beacons are ordered with the most recent connection first.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS and selected Last Connection Time."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-2-initial-8785f338-0ae0-4a95-9e1d-2992876f5121.png",
+      "screenshots/attempt-001/criterion-2-final-99e02401-5c99-4ac2-baec-d70d894f9bcd.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:28:30Z",
+    "reason": "The top visible connection times were descending; the complete list was not captured or reconciled.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Last connection time descending across the list",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-2-final-99e02401-5c99-4ac2-baec-d70d894f9bcd.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "Given Beacons have differing status-change times, when the user selects Last Status Change and the list updates, then the Beacons are ordered with the most recent status change first.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS and selected Last Status Change."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-3-initial-8616a6c3-8026-4b61-b7cd-4d781728ec61.png",
+      "screenshots/attempt-001/criterion-3-final-180f3b88-f498-4896-a013-2623a08cc72d.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:29:02Z",
+    "reason": "The top visible status-change times were descending; the complete list was not captured or reconciled.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Last status change descending across the list",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-3-final-180f3b88-f498-4896-a013-2623a08cc72d.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "Given Beacon names can be compared alphabetically, when the user selects Name (A–Z) or Name (Z–A) and the list updates, then the names are ordered alphabetically in the selected direction.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS and selected Name A–Z then Name Z–A."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-4-initial-b7cd5aa9-e7d0-44a9-8ede-9bde43be76d4.png",
+      "screenshots/attempt-001/criterion-4-ascending-6ce53e5e-a4b9-4cf9-b3b3-bd4ba39b1310.png",
+      "screenshots/attempt-001/criterion-4-final-c275123c-35ff-498e-a356-0b7b100fa63a.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:29:50Z",
+    "reason": "Both name options were exercised; the full list ordering in each direction was not captured or reconciled.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Name A–Z ordering across the list",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-4-ascending-6ce53e5e-a4b9-4cf9-b3b3-bd4ba39b1310.png",
+          "screenshots/attempt-001/criterion-4-final-c275123c-35ff-498e-a356-0b7b100fa63a.png"
+        ]
+      },
+      {
+        "assertion": "Name Z–A ordering across the list",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-4-ascending-6ce53e5e-a4b9-4cf9-b3b3-bd4ba39b1310.png",
+          "screenshots/attempt-001/criterion-4-final-c275123c-35ff-498e-a356-0b7b100fa63a.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "Given a name search or group/profile filter is active, when the user changes the order, then only the currently matching Beacons are reordered.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS, searched 447, and changed order to Name Z–A."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-5-initial-f33be5f6-91a5-4418-a86b-0911cc95edc0.png",
+      "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
+      "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:30:35Z",
+    "reason": "Search 447 remained active and visible records reordered, but the search did not establish an excluded record and the full matching set was not reconciled.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Only matching Beacons remain after changing order",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
+          "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
+        ]
+      },
+      {
+        "assertion": "Matching Beacons are reordered",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
+          "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
+        ]
+      }
+    ]
+  },
+  {
+    "criterion": "Given the map view, active filters, and favourite states are established, when the user changes the order and the list updates, then the map view, active filters, and favourite states remain unchanged.",
+    "status": "Unverified",
+    "outcome": "Unverified",
+    "steps_taken": [
+      "Navigated to launcher and opened GIS.",
+      "Opened GIS, searched 447, captured baseline and changed order to Name Z–A."
+    ],
+    "evidence": [
+      "screenshots/attempt-001/criterion-6-initial-c5c9cf6b-9e97-4db2-ae13-f2a725586612.png",
+      "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
+      "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+    ],
+    "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+    "browserName": "Google Chrome",
+    "browserVersion": "159.0.8154.59",
+    "testedAt": "2026-12-18T11:31:24Z",
+    "reason": "The visible map and search appeared unchanged; the complete filter configuration and all favourite identities were not independently compared. Favourites count was zero.",
+    "retryClass": "manual",
+    "coverageChecks": [
+      {
+        "assertion": "Map view remains unchanged",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
+          "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+        ]
+      },
+      {
+        "assertion": "Active filters remain unchanged",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
+          "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+        ]
+      },
+      {
+        "assertion": "Favourite states remain unchanged",
+        "outcome": "Unverified",
+        "evidence": [
+          "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
+          "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+        ]
+      }
+    ]
+  }
+]
