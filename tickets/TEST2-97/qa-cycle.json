@@ -1,0 +1,10 @@
+{
+  "schema": "v4-qa-cycle.v1",
+  "cycleId": "cycle-001",
+  "sourceHash": "bc5e3aefdf31026ac6af962f92277e3605d2273680248298e0c93e149b05ac22",
+  "processedTransitions": [
+    "1189346:0"
+  ],
+  "reworkPending": false,
+  "lastJiraStatus": "READY FOR TESTING"
+}

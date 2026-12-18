@@ -11,7 +11,8 @@
 
 ## Acceptance Criteria
 
-No acceptance criteria extracted.
+1. Opening the GIS module from the launcher displays the GIS map canvas and its zoom controls.
+2. After opening GIS from the launcher in the same tab, using browser Back returns to the launcher and displays the GIS module card again.
 
 ## Subtasks
 

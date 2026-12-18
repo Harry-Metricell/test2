@@ -11,7 +11,10 @@
 
 ## Acceptance Criteria
 
-No acceptance criteria extracted.
+1. The Map style control opens a chooser with the current style and at least one alternative.
+2. Selecting an alternative changes the visible base map while keeping the same location and zoom level. Use recognisable map features or the scale bar to compare before and after.
+3. Selecting the original style restores the original base map.
+4. Capture the style chooser and the changed map as separate screenshots so the control and the resulting map are both visible.
 
 ## Subtasks
 

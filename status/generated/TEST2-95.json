@@ -15,7 +15,10 @@
     "updated": "2026-12-17T16:13:11.334+0000"
   },
   "description": "Verify the standard navigation between the authenticated O2 V4 Dev launcher and GIS. Use the signed-in launcher at https://o2intelligence-v4-dev.metricell.com/launcher. No data selection, configuration changes, or test records are needed.\nAcceptance criteria\nOpening the GIS module from the launcher displays the GIS map canvas and its zoom controls.\nAfter opening GIS from the launcher in the same tab, using browser Back returns to the launcher and displays the GIS module card again.",
-  "acceptanceCriteria": [],
+  "acceptanceCriteria": [
+    "Opening the GIS module from the launcher displays the GIS map canvas and its zoom controls.",
+    "After opening GIS from the launcher in the same tab, using browser Back returns to the launcher and displays the GIS module card again."
+  ],
   "files": {
     "ticket": "tickets/TEST2-95/ticket.json",
     "criteria": "tickets/TEST2-95/criteria.md",

@@ -1,0 +1,55 @@
+{
+  "key": "TEST2-97",
+  "cycleId": "cycle-001",
+  "testingContext": null,
+  "id": "107085",
+  "summary": "Sort Beacon List",
+  "jira": {
+    "url": "https://metricell.atlassian.net/browse/TEST2-97",
+    "status": "READY FOR TESTING",
+    "priority": "Low",
+    "assignee": null,
+    "project": "TEST2",
+    "parent": null,
+    "created": "2026-12-18T11:08:23.925+0000",
+    "updated": "2026-12-18T11:08:33.582+0000"
+  },
+  "description": "Source: VM2ST-75 · Parent: VM2ST-64 — Beacon Migration\nAs a SmartTools user\nI want to order the Beacon side-panel list using relevant operational criteria\nSo that I can prioritise the Beacons I need to investigate\nIssue/Change Description:\nProvide an Order by control for the Beacon side-panel list with these options:\nStatus — default order: Alarming, Warning, Operational, Disabled; within the same status, most recent status change first.\nLast Connection Time — most recent first.\nLast Status Change — most recent first.\nName (A–Z).\nName (Z–A).\nSorting applies to the Beacons currently available after any active filters and name search. It does not alter map markers, filters, favourites, or report behaviour.\nAcceptance Criteria:\nGiven the Beacon list loads, when no order is chosen, then it is ordered by status: Alarming, Warning, Operational, and Disabled, with most recently changed Beacons first within each status.\nGiven the user chooses Last Connection Time, when the list updates, then Beacons are ordered with the most recent connection first.\nGiven the user chooses Last Status Change, when the list updates, then Beacons are ordered with the most recent status change first.\nGiven the user chooses Name (A–Z) or Name (Z–A), when the list updates, then Beacon names are ordered alphabetically in the chosen direction.\nGiven a name search or group/profile filter is active, when the user changes the order, then only the current matching Beacons are reordered.\nGiven a user changes the order, when the list updates, then the map view, active filters, and favourite states remain unchanged.\nObject Change List:\nMerge Requests\nDocusaurus Requests\nMerge to Master:\nApplication Merge Requests\nMerge to test:\nMerge to main:\nProject Upgrader Merge Requests\nFeature folder merge:\nVersion folder Merge:\nDatabase Merge Requests\nMerge to staging:\nMerge to main:",
+  "acceptanceCriteria": [
+    "Given the Beacon list loads, when no order is chosen, then it is ordered by status: Alarming, Warning, Operational, and Disabled, with most recently changed Beacons first within each status.",
+    "Given the user chooses Last Connection Time, when the list updates, then Beacons are ordered with the most recent connection first.",
+    "Given the user chooses Last Status Change, when the list updates, then Beacons are ordered with the most recent status change first.",
+    "Given the user chooses Name (A–Z) or Name (Z–A), when the list updates, then Beacon names are ordered alphabetically in the chosen direction.",
+    "Given a name search or group/profile filter is active, when the user changes the order, then only the current matching Beacons are reordered.",
+    "Given a user changes the order, when the list updates, then the map view, active filters, and favourite states remain unchanged."
+  ],
+  "files": {
+    "ticket": "tickets/TEST2-97/ticket.json",
+    "criteria": "tickets/TEST2-97/criteria.md",
+    "status": "tickets/TEST2-97/status.json",
+    "screenshots": "tickets/TEST2-97/screenshots/",
+    "reports": "tickets/TEST2-97/reports/"
+  },
+  "subtasks": [],
+  "source": {
+    "importedFrom": "https://metricell.atlassian.net/rest/api/3/issue/107085",
+    "importedAt": "2026-12-18T11:08:33.582+0000"
+  },
+  "status": {
+    "jiraStatus": "READY FOR TESTING",
+    "workflowState": "Ready",
+    "qaStatus": "Criteria Check Required",
+    "qaOutcome": "Not Tested",
+    "automationSuitability": "Unclassified",
+    "actionOwner": "Coordinator",
+    "nextAction": "Create criteria conversion handoff",
+    "reviewState": "Not Reviewed",
+    "guideImpact": null,
+    "guideUpdate": null,
+    "retries": 0,
+    "testAttempts": 0,
+    "blockedStage": null,
+    "updatedAt": "2026-12-18T11:08:33.582+0000",
+    "criteriaVerified": false
+  }
+}
