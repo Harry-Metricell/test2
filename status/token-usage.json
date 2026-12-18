@@ -3,7 +3,7 @@
   "coverage": "partial",
   "includesCoordinator": false,
   "aggregation": "retained_measured_history",
-  "collectionCheckedHour": "2026-12-18T10:00:00.000Z",
+  "collectionCheckedHour": "2026-12-18T11:00:00.000Z",
   "collectionStatus": "partial_source_access",
   "measurementWindowDays": 14,
   "observedThrough": "2026-12-18T09:23:23.414Z",
