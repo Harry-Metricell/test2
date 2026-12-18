@@ -1,27 +1,5 @@
 {
   "schema": "v4-qa-handoffs.v1",
   "generatedAt": "2026-12-18T11:08:33.582+0000",
-  "handoffs": [
-    {
-      "handoffId": "handoff-TEST2-97-review-attempt-001-evidence-8f7e0647f719",
-      "handoffVersion": "TEST2-97:evidence_review:1:evidence-8f7e0647f719",
-      "attempt": 1,
-      "action": "evidence_review",
-      "brief": "docs/briefs/evidence-review.md",
-      "owner": "evidence-reviewer",
-      "ticket": "TEST2-97",
-      "inputs": {
-        "results": "tickets/TEST2-97/results.json",
-        "generated": "status/generated/TEST2-97.json",
-        "evidenceFolder": "TEST2-97/screenshots/attempt-001"
-      },
-      "expectedOutput": {
-        "path": "tickets/TEST2-97/review.json",
-        "schema": "v4-qa-review.v1"
-      },
-      "cycleId": "cycle-001",
-      "reviewInputHash": "8f7e0647f719df11abc374f40b686910137465be0ae5cfb0fffe943a8f2866fe",
-      "evidenceCoverageVersion": 1
-    }
-  ]
+  "handoffs": []
 }
