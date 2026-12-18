@@ -11,8 +11,8 @@
     },
     "byQaOutcome": {
       "Blocked": 8,
-      "Not Tested": 1,
-      "Passed": 5
+      "Passed": 5,
+      "Unverified": 1
     }
   },
   "policy": {
@@ -188,16 +188,16 @@
       "summary": "Sort Beacon List",
       "jiraStatus": "READY FOR TESTING",
       "workflowState": "Ready",
-      "qaStatus": "Ready for Testing",
-      "qaOutcome": "Not Tested",
+      "qaStatus": "Awaiting Evidence Review",
+      "qaOutcome": "Unverified",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Create testing handoff",
+      "nextAction": "Create final evidence review handoff",
       "updatedAt": "2026-12-18T11:08:33.582+0000",
       "retries": 0,
       "retryLimit": 1,
-      "testAttempts": 0,
+      "testAttempts": 1,
       "reportAvailable": false,
       "editableReportAvailable": false,
       "retryLabel": ""
