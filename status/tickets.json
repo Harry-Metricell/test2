@@ -3,10 +3,10 @@
   "generatedAt": "2026-12-21T09:22:40.689Z",
   "counts": {
     "tickets": 14,
-    "handoffs": 1,
+    "handoffs": 0,
     "byWorkflowState": {
-      "Blocked": 9,
-      "Ready": 4,
+      "Blocked": 10,
+      "Ready": 3,
       "To Do": 1
     },
     "byQaOutcome": {
@@ -187,13 +187,13 @@
       "cycleId": "cycle-001",
       "summary": "Sort Beacon List",
       "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Ready",
-      "qaStatus": "Awaiting Evidence Review",
+      "workflowState": "Blocked",
+      "qaStatus": "Blocked",
       "qaOutcome": "Unverified",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Create final evidence review handoff",
+      "nextAction": "Manual review required after retry limit",
       "updatedAt": "2026-12-21T09:22:40.689Z",
       "retries": 1,
       "retryLimit": 1,
