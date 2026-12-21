@@ -3,25 +3,25 @@
   "generatedAt": "2026-12-21T09:22:40.689Z",
   "handoffs": [
     {
-      "handoffId": "handoff-TEST2-97-retry-attempt-002",
-      "handoffVersion": "TEST2-97:test_ticket:2:scope-d0e0e3a8646a",
+      "handoffId": "handoff-TEST2-97-review-attempt-002-evidence-a61bd7a710f6",
+      "handoffVersion": "TEST2-97:evidence_review:2:evidence-a61bd7a710f6:scope-d0e0e3a8646a",
       "attempt": 2,
-      "action": "test_ticket",
-      "brief": "docs/briefs/qa-testing.md",
-      "owner": "ticket-tester",
+      "action": "evidence_review",
+      "brief": "docs/briefs/evidence-review.md",
+      "owner": "evidence-reviewer",
       "ticket": "TEST2-97",
       "inputs": {
-        "criteria": "tickets/TEST2-97/criteria.md",
-        "ticketJson": "tickets/TEST2-97/ticket.json",
-        "status": "tickets/TEST2-97/status.json",
+        "results": "tickets/TEST2-97/results.json",
+        "generated": "status/generated/TEST2-97.json",
         "evidenceFolder": "TEST2-97/screenshots/attempt-002",
         "testingContext": "config/testing-context/TEST2-97.json"
       },
       "expectedOutput": {
-        "path": "tickets/TEST2-97/results.json",
-        "schema": "v4-qa-test-result.v1"
+        "path": "tickets/TEST2-97/review.json",
+        "schema": "v4-qa-review.v1"
       },
       "cycleId": "cycle-001",
+      "reviewInputHash": "a61bd7a710f6a8534551bf01b4a592f3ccda9bc2b6ce97774786a17367a78350",
       "evidenceCoverageVersion": 1
     }
   ]
