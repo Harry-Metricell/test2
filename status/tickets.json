@@ -1,12 +1,13 @@
 {
   "schema": "v4-qa-status.v1",
-  "generatedAt": "2026-12-18T11:08:33.582+0000",
+  "generatedAt": "2026-12-21T09:22:40.689Z",
   "counts": {
     "tickets": 14,
-    "handoffs": 0,
+    "handoffs": 1,
     "byWorkflowState": {
-      "Blocked": 10,
+      "Blocked": 9,
       "Ready": 3,
+      "Retry Queued": 1,
       "To Do": 1
     },
     "byQaOutcome": {
@@ -187,20 +188,20 @@
       "cycleId": "cycle-001",
       "summary": "Sort Beacon List",
       "jiraStatus": "READY FOR TESTING",
-      "workflowState": "Blocked",
-      "qaStatus": "Blocked",
+      "workflowState": "Retry Queued",
+      "qaStatus": "Ready for Testing",
       "qaOutcome": "Unverified",
       "guideImpact": null,
       "guideUpdate": null,
       "actionOwner": "Coordinator",
-      "nextAction": "Manual review required; final evidence report published",
-      "updatedAt": "2026-12-18T11:08:33.582+0000",
-      "retries": 0,
+      "nextAction": "Retry 1/1 queued; coordinator will start tester",
+      "updatedAt": "2026-12-21T09:22:40.689Z",
+      "retries": 1,
       "retryLimit": 1,
       "testAttempts": 1,
       "reportAvailable": true,
       "editableReportAvailable": true,
-      "retryLabel": ""
+      "retryLabel": "Retry 1/1"
     },
     {
       "key": "TEST2-90",
