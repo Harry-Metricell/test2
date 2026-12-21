@@ -1,149 +1,175 @@
 {
-  "handoffId": "handoff-TEST2-97-review-attempt-001-evidence-8f7e0647f719",
-  "handoffVersion": "TEST2-97:evidence_review:1:evidence-8f7e0647f719",
+  "handoffId": "handoff-TEST2-97-review-attempt-002-evidence-a61bd7a710f6",
+  "handoffVersion": "TEST2-97:evidence_review:2:evidence-a61bd7a710f6:scope-d0e0e3a8646a",
   "ticket": "TEST2-97",
+  "testedModule": "Beacons",
   "criterionOutcomes": [
     {
       "criterion": "Given the Beacon list loads with multiple Beacons across statuses and differing status-change times, when no order is chosen, then the list is ordered Alarming, Warning, Operational, Disabled, with the most recently changed Beacon first within each status.",
       "outcome": "Unverified",
-      "reason": "criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png shows the GIS Beacons side panel with Status selected and visible Operational rows ordered by last status change from 23 Mar 2025 00:20 to 22 Mar 2025 17:05 to 19 Mar 2025 10:30. The two initial captures show the Launcher. The evidence does not show the four status groups in list order or the within-status sort beyond the visible Operational sample.",
+      "reason": "In the GIS Beacons side panel, criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png, criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png show Status selected on load and Operational cards ahead of Disabled cards. The verified full DOM at both scroll boundaries contained 10 Operational and 3 Disabled Beacons, with descending displayed status-change times within each group. The observed set had no Alarming or Warning Beacons, leaving their precedence and within-status ordering unverified.",
       "coverageChecks": [
         {
-          "assertion": "Status precedence across Alarming, Warning, Operational and Disabled",
-          "outcome": "Unverified",
+          "assertion": "Status is selected by default",
+          "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png"
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
           ]
         },
         {
-          "assertion": "Most recent status change first within each status",
+          "assertion": "Operational precedes Disabled across the complete settled list",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        },
+        {
+          "assertion": "Alarming and Warning participate in status precedence",
           "outcome": "Unverified",
           "evidence": [
-            "screenshots/attempt-001/criterion-1-final-641a81a2-9721-47be-b8da-edba92eb2f27.png"
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        },
+        {
+          "assertion": "Most recent status change first within each observed status",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
           ]
         }
       ]
     },
     {
       "criterion": "Given Beacons have differing connection times, when the user selects Last Connection Time and the list updates, then the Beacons are ordered with the most recent connection first.",
-      "outcome": "Unverified",
-      "reason": "criterion-2-final-99e02401-5c99-4ac2-baec-d70d894f9bcd.png shows Last Connection Time selected and visible rows descending from 13:25 to 13:20 to 12:08 on 25 Mar 2025. The initial capture shows the Launcher. Lower list entries and their connection times were not captured.",
+      "outcome": "Passed",
+      "reason": "The GIS Beacons side panel changes from Status to Last Connection Time in criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png, criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png, criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png. The sorted top and bottom show descending connection times, and the verified full DOM reconciles the same 13 records in descending order across 11 distinct displayed connection times.",
       "coverageChecks": [
         {
-          "assertion": "Last connection time descending across the list",
-          "outcome": "Unverified",
+          "assertion": "Last Connection Time is selected",
+          "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-2-final-99e02401-5c99-4ac2-baec-d70d894f9bcd.png"
+            "screenshots/attempt-002/criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png",
+            "screenshots/attempt-002/criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png",
+            "screenshots/attempt-002/criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png"
+          ]
+        },
+        {
+          "assertion": "Complete list is in descending last connection order with the same identities",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png",
+            "screenshots/attempt-002/criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png",
+            "screenshots/attempt-002/criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png"
           ]
         }
       ]
     },
     {
       "criterion": "Given Beacons have differing status-change times, when the user selects Last Status Change and the list updates, then the Beacons are ordered with the most recent status change first.",
-      "outcome": "Unverified",
-      "reason": "criterion-3-final-180f3b88-f498-4896-a013-2623a08cc72d.png shows Last Status Change selected and the visible dated rows descending from 25 Mar 2025 02:55 to 24 Mar 2025 15:41 to 23 Mar 2025 00:20. The initial capture shows the Launcher. Lower list entries and their status-change timestamps were not captured.",
+      "outcome": "Passed",
+      "reason": "The GIS Beacons side panel changes from Status to Last Status Change in criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png, criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png, criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png. The sorted top and bottom show descending status-change times, and the verified full DOM reconciles the same 13 records in descending order across eight distinct displayed status-change times. Equal displayed minutes are ties.",
       "coverageChecks": [
         {
-          "assertion": "Last status change descending across the list",
-          "outcome": "Unverified",
+          "assertion": "Last Status Change is selected",
+          "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-3-final-180f3b88-f498-4896-a013-2623a08cc72d.png"
+            "screenshots/attempt-002/criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png",
+            "screenshots/attempt-002/criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png",
+            "screenshots/attempt-002/criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png"
+          ]
+        },
+        {
+          "assertion": "Complete list is in descending last status change order with the same identities",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png",
+            "screenshots/attempt-002/criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png",
+            "screenshots/attempt-002/criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png"
           ]
         }
       ]
     },
     {
       "criterion": "Given Beacon names can be compared alphabetically, when the user selects Name (A–Z) or Name (Z–A) and the list updates, then the names are ordered alphabetically in the selected direction.",
-      "outcome": "Unverified",
-      "reason": "criterion-4-ascending-6ce53e5e-a4b9-4cf9-b3b3-bd4ba39b1310.png and criterion-4-final-c275123c-35ff-498e-a356-0b7b100fa63a.png show the respective Name (A–Z) and Name (Z–A) selections and visible rows in the expected direction. The initial capture shows the Launcher. The full Beacon ordering in either direction is unverified because the remaining list entries are outside the captured viewport.",
+      "outcome": "Passed",
+      "reason": "The GIS Beacons side panel baseline and both scroll boundaries for both sort directions are visible in criterion-4-baseline-2ca4f70c-1557-4ae7-97e3-872d9608385f.png, criterion-4-ascending-top-78b44f0f-893c-494d-9500-72af7f3df6c4.png, criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png, criterion-4-descending-top-0871cdef-1686-4978-a2ab-f338719b7a11.png, criterion-4-final-b882c737-5a1a-4071-b904-d24677f55a89.png. The verified full DOM contains the same 13 identities and independently confirms ascending and descending alphabetical order.",
       "coverageChecks": [
         {
-          "assertion": "Name A–Z ordering across the list",
-          "outcome": "Unverified",
+          "assertion": "A–Z orders all original Beacon names ascending",
+          "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-4-ascending-6ce53e5e-a4b9-4cf9-b3b3-bd4ba39b1310.png"
+            "screenshots/attempt-002/criterion-4-baseline-2ca4f70c-1557-4ae7-97e3-872d9608385f.png",
+            "screenshots/attempt-002/criterion-4-ascending-top-78b44f0f-893c-494d-9500-72af7f3df6c4.png",
+            "screenshots/attempt-002/criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png"
           ]
         },
         {
-          "assertion": "Name Z–A ordering across the list",
-          "outcome": "Unverified",
+          "assertion": "Z–A orders all original Beacon names descending",
+          "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-4-final-c275123c-35ff-498e-a356-0b7b100fa63a.png"
+            "screenshots/attempt-002/criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png",
+            "screenshots/attempt-002/criterion-4-descending-top-0871cdef-1686-4978-a2ab-f338719b7a11.png",
+            "screenshots/attempt-002/criterion-4-final-b882c737-5a1a-4071-b904-d24677f55a89.png"
           ]
         }
       ]
     },
     {
       "criterion": "Given a name search or group/profile filter is active, when the user changes the order, then only the currently matching Beacons are reordered.",
-      "outcome": "Unverified",
-      "reason": "criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png and criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png show the Beacon search term 447 in both states and visible matching rows changing order from Status to Name (Z–A). No known excluded Beacon or complete matching set was established. The group/profile filter branch was not exercised.",
+      "outcome": "Passed",
+      "reason": "The GIS Beacons side panel captures criterion-5-unfiltered-baseline-5675a71a-aa27-4517-8909-e20014d6e2de.png, criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png, criterion-5-final-dcc99c83-206a-4fbb-8237-f899ed874e37.png show the unfiltered baseline, a name search with two visible matches, and the same two rows reversed after selecting Name (Z–A). The verified full DOM independently reconciles two matches and 11 exclusions, with all 13 identities restored after clearing the search.",
       "coverageChecks": [
         {
-          "assertion": "Only matching Beacons remain after changing order",
-          "outcome": "Unverified",
-          "evidence": [
-            "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
-            "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
-          ]
-        },
-        {
-          "assertion": "Matching Beacons are reordered",
-          "outcome": "Unverified",
-          "evidence": [
-            "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
-            "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
-          ]
-        },
-        {
-          "assertion": "The visible name-search matches change order while search 447 remains active",
+          "assertion": "Active search returns all and only the expected matches before sorting",
           "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-5-baseline-027ec4a6-f619-40e1-8a3e-3dfaa3ba859b.png",
-            "screenshots/attempt-001/criterion-5-final-9f1c84a1-af5d-4e59-b10f-50883a3b7aee.png"
+            "screenshots/attempt-002/criterion-5-unfiltered-baseline-5675a71a-aa27-4517-8909-e20014d6e2de.png",
+            "screenshots/attempt-002/criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png"
           ]
         },
         {
-          "assertion": "With a group/profile filter active, only the current matching Beacons are reordered",
-          "outcome": "Unverified",
-          "evidence": []
+          "assertion": "Changing order keeps exactly the expected matching records and reorders them",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png",
+            "screenshots/attempt-002/criterion-5-final-dcc99c83-206a-4fbb-8237-f899ed874e37.png"
+          ]
         }
       ]
     },
     {
       "criterion": "Given the map view, active filters, and favourite states are established, when the user changes the order and the list updates, then the map view, active filters, and favourite states remain unchanged.",
-      "outcome": "Unverified",
-      "reason": "criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png and criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png show the same visible geographic extent and 50 km scale, with search 447 held while the list changes from Status to Name (Z–A). The captures do not show the full group/profile filter configuration. Favourites (0) and hollow stars are visible in both states, but the search-scoped captures do not establish favourite identities across the list. Separate observation from the issue description: the plotted Metricell HQ marker near London appears larger in the final frame. The captures do not establish the cause or persistence of the size difference. Report behaviour was not exercised.",
+      "outcome": "Passed",
+      "reason": "In the GIS Beacons side panel, criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png, criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png show the same map extent, 50 km scale, active name search, All list view and Favourites (0) as the order changes from Status to Name (Z–A). criterion-6-configuration-before-5eb552c3-11cd-4ab5-9268-f2176e086e86.png, criterion-6-configuration-after-5259c877-fdb0-41a1-8758-17eb668ec84b.png show All groups, All profiles and the same four status selections. The verified full DOM reconciles all 13 unfavourited records before and after, and criterion-6-cleanup-57a23672-84bb-447e-a9d1-c0d8b59ec06f.png shows the restored blank search and Status order.",
       "coverageChecks": [
         {
-          "assertion": "Map view remains unchanged",
+          "assertion": "Map camera and visible scale remain unchanged",
           "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
-            "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png"
           ]
         },
         {
-          "assertion": "Active filters remain unchanged",
-          "outcome": "Unverified",
-          "evidence": [
-            "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
-            "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
-          ]
-        },
-        {
-          "assertion": "Favourite states remain unchanged",
-          "outcome": "Unverified",
-          "evidence": [
-            "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
-            "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
-          ]
-        },
-        {
-          "assertion": "The active name search remains applied before and after sorting",
+          "assertion": "Active name search, list view, group, profile and status filter states stay fixed",
           "outcome": "Passed",
           "evidence": [
-            "screenshots/attempt-001/criterion-6-baseline-b820b0dc-d663-4023-8af6-60242ec57c59.png",
-            "screenshots/attempt-001/criterion-6-final-81d43c04-b328-407a-835e-a045f15dc218.png"
+            "screenshots/attempt-002/criterion-6-configuration-before-5eb552c3-11cd-4ab5-9268-f2176e086e86.png",
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png",
+            "screenshots/attempt-002/criterion-6-configuration-after-5259c877-fdb0-41a1-8758-17eb668ec84b.png"
+          ]
+        },
+        {
+          "assertion": "Complete favourite state stays fixed",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png"
           ]
         }
       ]
@@ -151,9 +177,9 @@
   ],
   "overallOutcome": "Unverified",
   "reportPath": "",
-  "evidenceFolder": "C:\\Users\\harry.piper\\Documents\\V4-QA-evidence\\TEST2-97\\screenshots\\attempt-001",
+  "evidenceFolder": "C:\\Users\\harry.piper\\Documents\\V4-QA-evidence\\TEST2-97\\screenshots\\attempt-002",
   "qaStatus": "Evidence Reviewed",
   "noOp": false,
-  "reason": "The GIS Beacons side panel was exercised for cycle-001 attempt-001. The evidence did not establish complete sort ordering, group/profile-filter sorting or preservation of the full filter and favourite states.",
+  "reason": "Attempt 002 independently reviewed in GIS Beacons. The observed fixture contained Operational and Disabled Beacons. Alarming and Warning were absent from the complete settled list, so full default status ordering remains unverified.",
   "cycleId": "cycle-001"
 }
