@@ -1,0 +1,29 @@
+{
+  "schema": "v4-qa-testing-context.v1",
+  "ticket": "TEST2-97",
+  "source": {
+    "key": "VM2ST-75",
+    "url": "https://metricell.atlassian.net/browse/VM2ST-75",
+    "parent": {
+      "key": "VM2ST-64",
+      "summary": "Beacon Migration"
+    }
+  },
+  "targetModule": "Beacons",
+  "resolution": {
+    "authority": "human",
+    "confirmedAt": "2026-12-21T09:19:12Z",
+    "reason": "User authorised retesting the copied Beacon sorting ticket against its existing acceptance criteria using a known Beacon set."
+  },
+  "scopeRule": "Use the GIS Beacons side panel and its Order by control. Assess only the six source acceptance criteria. A name search is a valid alternative for the filtering criterion. Report contents and marker appearance are outside these acceptance criteria.",
+  "fixtureHints": [
+    "The published TEST2-94 cycle-001 attempt-002 private criterion-1 list-before/list-after observations reconciled 13 Beacons and a mixed-case name search in GIS Beacons. If accessible, use those as leads only. Re-establish today's complete list and current identities through the UI; never reuse old captures as evidence or reproduce device labels in public prose.",
+    "The first TEST2-97 attempt used a broad name search but never proved a non-match. Choose the search only after identifying at least two matching records and a known non-matching record in the full current baseline. If the old set changed, use a verified current set instead."
+  ],
+  "evidencePlan": [
+    "For each sort, record the full settled list immediately before and after, including observable row identities, relevant sort values, scroll boundaries or row count proving completeness, and chosen sort. Use the normal read-only DOM or overlapping scroll captures. Stage structured reconciliation privately and capture readable criterion-owned screenshots of the controls and decisive UI states. An initial launcher screenshot does not substitute for the list baseline.",
+    "Check default status precedence and descending status-change time within each observed status. For the time sort options compare each pair in the complete set, and check both name directions. Locate available mixed statuses and differing timestamps. Report missing status fixtures separately from actual ordering violations; do not manufacture data or narrow the default sort without saying so.",
+    "For the filtered sort, preserve the complete unfiltered baseline, choose a query that matches multiple known identities and excludes a known baseline identity, then prove all and only expected matches remain before and after changing the ordering. Clearing the search can confirm the excluded row returns. Keep the query and identifiers in private supporting evidence.",
+    "Before changing order for the preservation check, capture the same map extent and scale, all active filter selections and the complete favourite state, then compare them after sorting. An empty favourite set is a valid baseline if the UI and complete snapshot prove it; do not toggle favourites to seed data. Preserve existing app state and clean up only your own temporary changes."
+  ]
+}

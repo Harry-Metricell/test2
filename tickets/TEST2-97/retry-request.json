@@ -1,0 +1,11 @@
+{
+  "schema": "v4-qa-retry-request.v1",
+  "ticket": "TEST2-97",
+  "cycleId": "cycle-001",
+  "requestId": "TEST2-97-cycle-001-attempt-002-beacon-sort-recheck",
+  "requestedAt": "2026-12-21T09:19:12Z",
+  "authorizedBy": "human",
+  "reason": "Retest the six existing acceptance criteria using a known Beacon set. Capture the full list before and after sorting and prove a known record is excluded by the active filter.",
+  "afterAttempt": 1,
+  "targetAttempt": 2
+}
