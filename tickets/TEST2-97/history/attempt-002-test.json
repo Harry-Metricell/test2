@@ -1,0 +1,443 @@
+{
+  "handoffId": "handoff-TEST2-97-retry-attempt-002",
+  "handoffVersion": "TEST2-97:test_ticket:2:scope-d0e0e3a8646a",
+  "cycleId": "cycle-001",
+  "ticket": "TEST2-97",
+  "testedModule": "Beacons",
+  "qaStatus": "Awaiting Evidence Review",
+  "results": [
+    {
+      "criterion": "Given the Beacon list loads with multiple Beacons across statuses and differing status-change times, when no order is chosen, then the list is ordered Alarming, Warning, Operational, Disabled, with the most recently changed Beacon first within each status.",
+      "outcome": "Unverified",
+      "retryClass": "prerequisite",
+      "reason": "The 13 current Beacons covered Operational and Disabled only. Alarming and Warning were absent, so full four-status precedence remains unverified.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-1-initial-145c3a2a-a298-424c-a44d-08a75deb17d7.png",
+        "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+        "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "Status is selected by default",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        },
+        {
+          "assertion": "Operational precedes Disabled across the complete settled list",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        },
+        {
+          "assertion": "Alarming and Warning participate in status precedence",
+          "outcome": "Unverified",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        },
+        {
+          "assertion": "Most recent status change first within each observed status",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-1-default-top-f740343c-751d-4e82-b92b-a0d40ed42372.png",
+            "screenshots/attempt-002/criterion-1-final-b2f4c02f-fdc9-4296-adb4-cd11381e8009.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-1-full-default-list.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "full default list"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-1-default-list-bottom.json",
+          "sha256": "89d4bb97fad0f9d67ee2a680e535b636d986c32b0c15b055c47114e4341f00c7",
+          "kind": "dom-observation",
+          "description": "default list bottom"
+        }
+      ],
+      "steps_taken": [
+        "Opened GIS from the Launcher and let the existing Beacons layer settle without choosing an order.",
+        "Read all 13 DOM cards and their status-change values, captured the top, and scrolled to the bottom boundary.",
+        "Checked adjacent names only for identity reconciliation and adjacent timestamps within each observed status."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:40:07.394Z",
+      "testedModule": "Beacons"
+    },
+    {
+      "criterion": "Given Beacons have differing connection times, when the user selects Last Connection Time and the list updates, then the Beacons are ordered with the most recent connection first.",
+      "outcome": "Passed",
+      "reason": "13 settled cards compared against the complete baseline. Equal displayed times were treated as ties.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-2-initial-98751d0c-9bf5-4186-8052-09fb3c9eff7e.png",
+        "screenshots/attempt-002/criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png",
+        "screenshots/attempt-002/criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png",
+        "screenshots/attempt-002/criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "Last Connection Time is selected",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png",
+            "screenshots/attempt-002/criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png",
+            "screenshots/attempt-002/criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png"
+          ]
+        },
+        {
+          "assertion": "Complete list is in descending last connection order with the same identities",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-2-baseline-6a4f34d9-a6a5-4f33-a31d-afe423288003.png",
+            "screenshots/attempt-002/criterion-2-sorted-top-ca43ef0a-c103-4248-b753-b1dbd6083677.png",
+            "screenshots/attempt-002/criterion-2-final-1ff0cc24-2d2c-4a63-b07e-090cd0ea6da1.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-2-baseline.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "baseline"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-2-sorted-top.json",
+          "sha256": "aeda354102763d73c707278b276d2b2725bbf7dfd91de80af6a605f4543f2480",
+          "kind": "dom-observation",
+          "description": "sorted top"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-2-sorted-bottom.json",
+          "sha256": "599a7f7b57dfa733ef88bc3ec1c847975d8f64f21868f1e9879cc98a433eb995",
+          "kind": "dom-observation",
+          "description": "sorted bottom"
+        }
+      ],
+      "steps_taken": [
+        "Started at Launcher, opened GIS and read the full Beacons list before changing Order by.",
+        "Chose Last Connection Time and compared every adjacent displayed timestamp plus the before and after identities.",
+        "Captured the selected sort and both ends of the settled list."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:41:32.135Z",
+      "testedModule": "Beacons"
+    },
+    {
+      "criterion": "Given Beacons have differing status-change times, when the user selects Last Status Change and the list updates, then the Beacons are ordered with the most recent status change first.",
+      "outcome": "Passed",
+      "reason": "13 settled cards compared against the complete baseline. Equal displayed times were treated as ties.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-3-initial-6216cb25-f678-4d60-8958-38031b7a2219.png",
+        "screenshots/attempt-002/criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png",
+        "screenshots/attempt-002/criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png",
+        "screenshots/attempt-002/criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "Last Status Change is selected",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png",
+            "screenshots/attempt-002/criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png",
+            "screenshots/attempt-002/criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png"
+          ]
+        },
+        {
+          "assertion": "Complete list is in descending last status change order with the same identities",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-3-baseline-40f2775c-1af0-4213-a02d-334806b889f8.png",
+            "screenshots/attempt-002/criterion-3-sorted-top-b346c7af-d6fa-4ed2-9cf7-05fb4d30770a.png",
+            "screenshots/attempt-002/criterion-3-final-369ed21a-801a-4a32-b545-169de51f270b.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-3-baseline.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "baseline"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-3-sorted-top.json",
+          "sha256": "01ba8aafe7473ad095337ab0df3a68616abe58e6b6440bc36fc2c9feaf9c1b85",
+          "kind": "dom-observation",
+          "description": "sorted top"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-3-sorted-bottom.json",
+          "sha256": "8484e35dbb507df30b299941715a14c58eb55b55be181c454202d4df097b7584",
+          "kind": "dom-observation",
+          "description": "sorted bottom"
+        }
+      ],
+      "steps_taken": [
+        "Started at Launcher, opened GIS and read the full Beacons list before changing Order by.",
+        "Chose Last Status Change and compared every adjacent displayed timestamp plus the before and after identities.",
+        "Captured the selected sort and both ends of the settled list."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:42:33.844Z",
+      "testedModule": "Beacons"
+    },
+    {
+      "criterion": "Given Beacon names can be compared alphabetically, when the user selects Name (A–Z) or Name (Z–A) and the list updates, then the names are ordered alphabetically in the selected direction.",
+      "outcome": "Passed",
+      "reason": "Compared both settled orders against the same 13 Beacon names.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-4-initial-37b009ea-a215-4e16-9bc7-1ef043a80f41.png",
+        "screenshots/attempt-002/criterion-4-baseline-2ca4f70c-1557-4ae7-97e3-872d9608385f.png",
+        "screenshots/attempt-002/criterion-4-ascending-top-78b44f0f-893c-494d-9500-72af7f3df6c4.png",
+        "screenshots/attempt-002/criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png",
+        "screenshots/attempt-002/criterion-4-descending-top-0871cdef-1686-4978-a2ab-f338719b7a11.png",
+        "screenshots/attempt-002/criterion-4-final-b882c737-5a1a-4071-b904-d24677f55a89.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "A–Z orders all original Beacon names ascending",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-baseline-2ca4f70c-1557-4ae7-97e3-872d9608385f.png",
+            "screenshots/attempt-002/criterion-4-ascending-top-78b44f0f-893c-494d-9500-72af7f3df6c4.png",
+            "screenshots/attempt-002/criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png"
+          ]
+        },
+        {
+          "assertion": "Z–A orders all original Beacon names descending",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-4-ascending-bottom-86b8ca60-752f-4881-b155-4228c7c60d89.png",
+            "screenshots/attempt-002/criterion-4-descending-top-0871cdef-1686-4978-a2ab-f338719b7a11.png",
+            "screenshots/attempt-002/criterion-4-final-b882c737-5a1a-4071-b904-d24677f55a89.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-4-baseline.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "baseline"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-ascending-top.json",
+          "sha256": "1170eb81d252dcb74b2a03b03eee5e5f577b80f55815bf64934ef7734e17fa55",
+          "kind": "dom-observation",
+          "description": "ascending top"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-ascending-bottom.json",
+          "sha256": "54d7d10f49a48ebcd6832b1e4d0797ecbbc63e6faf34920482619106c9f2a873",
+          "kind": "dom-observation",
+          "description": "ascending bottom"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-descending-top.json",
+          "sha256": "314052efda71c0ff78c92268a08f2a22c94efabfd139201d6523edc930d663c5",
+          "kind": "dom-observation",
+          "description": "descending top"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-4-descending-bottom.json",
+          "sha256": "3265dd25f7ab0583268aaacbe77e2644aead0949f3d10b77707d3e138fa62c9e",
+          "kind": "dom-observation",
+          "description": "descending bottom"
+        }
+      ],
+      "steps_taken": [
+        "Opened GIS from Launcher; recorded the complete list before sorting.",
+        "Selected Name (A–Z), recorded the full order and captured both scroll boundaries.",
+        "Selected Name (Z–A), recorded the full order and captured both scroll boundaries."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:44:45.091Z",
+      "testedModule": "Beacons"
+    },
+    {
+      "criterion": "Given a name search or group/profile filter is active, when the user changes the order, then only the currently matching Beacons are reordered.",
+      "outcome": "Passed",
+      "reason": "The active name search kept exactly 2 of 13 Beacons. Both matches reordered, and clearing search restored all 11 excluded records.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-5-initial-4e28076b-2158-4464-8332-f6776c1bfaec.png",
+        "screenshots/attempt-002/criterion-5-unfiltered-baseline-5675a71a-aa27-4517-8909-e20014d6e2de.png",
+        "screenshots/attempt-002/criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png",
+        "screenshots/attempt-002/criterion-5-final-dcc99c83-206a-4fbb-8237-f899ed874e37.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "Active search returns all and only the expected matches before sorting",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-5-unfiltered-baseline-5675a71a-aa27-4517-8909-e20014d6e2de.png",
+            "screenshots/attempt-002/criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png"
+          ]
+        },
+        {
+          "assertion": "Changing order keeps exactly the expected matching records and reorders them",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-5-filtered-before-5123fea1-7099-4d68-b4b3-d67e40d12f8c.png",
+            "screenshots/attempt-002/criterion-5-final-dcc99c83-206a-4fbb-8237-f899ed874e37.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-5-baseline.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "baseline"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-5-filtered-before.json",
+          "sha256": "516395b4477b8f6bf381188f896176846b441b30b6561f05735298a5ba7ab1c9",
+          "kind": "dom-observation",
+          "description": "filtered before"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-5-filtered-after.json",
+          "sha256": "97884cbd3cdf74869b7f261003686dec7fc924555ef8011f467c7f8dbab416d4",
+          "kind": "dom-observation",
+          "description": "filtered after"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-5-match-reconciliation.json",
+          "sha256": "14f5a842441c1d1013708d27886de1e30a014e24a54f98f2915fe80f446ee9b1",
+          "kind": "dom-observation",
+          "description": "match reconciliation"
+        }
+      ],
+      "steps_taken": [
+        "Opened GIS from Launcher and recorded the 13 current Beacon identities.",
+        "Selected an evidenced name query with two matches. Compared the complete settled filtered set before and after selecting Name (Z–A).",
+        "Cleared the search and confirmed excluded rows returned."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:46:25.199Z",
+      "testedModule": "Beacons"
+    },
+    {
+      "criterion": "Given the map view, active filters, and favourite states are established, when the user changes the order and the list updates, then the map view, active filters, and favourite states remain unchanged.",
+      "outcome": "Passed",
+      "reason": "Compared map camera and scale, active name search and filter settings, and zero favourites across all 13 records. Restored the blank search and Status order.",
+      "evidence": [
+        "screenshots/attempt-002/criterion-6-initial-7fb95f0c-5ad2-4b3f-bfa4-8241a5c9a5f0.png",
+        "screenshots/attempt-002/criterion-6-configuration-before-5eb552c3-11cd-4ab5-9268-f2176e086e86.png",
+        "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+        "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png",
+        "screenshots/attempt-002/criterion-6-configuration-after-5259c877-fdb0-41a1-8758-17eb668ec84b.png",
+        "screenshots/attempt-002/criterion-6-cleanup-57a23672-84bb-447e-a9d1-c0d8b59ec06f.png"
+      ],
+      "coverageChecks": [
+        {
+          "assertion": "Map camera and visible scale remain unchanged",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png"
+          ]
+        },
+        {
+          "assertion": "Active name search, list view, group, profile and status filter states stay fixed",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-6-configuration-before-5eb552c3-11cd-4ab5-9268-f2176e086e86.png",
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png",
+            "screenshots/attempt-002/criterion-6-configuration-after-5259c877-fdb0-41a1-8758-17eb668ec84b.png"
+          ]
+        },
+        {
+          "assertion": "Complete favourite state stays fixed",
+          "outcome": "Passed",
+          "evidence": [
+            "screenshots/attempt-002/criterion-6-baseline-map-4e99e886-4078-4e85-80d0-8670ff4c6183.png",
+            "screenshots/attempt-002/criterion-6-final-0ce74c61-7f7a-4c40-be89-8f241f72a642.png"
+          ]
+        }
+      ],
+      "supportingEvidence": [
+        {
+          "path": "supporting/attempt-002/criterion-6-all-before.json",
+          "sha256": "0b6d05586e02a45e40406bbfc76a961a38f4c10cdd266db954b3f92d021dbd7a",
+          "kind": "dom-observation",
+          "description": "all before"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-filtered-before.json",
+          "sha256": "a9ebdd1c5419412b7319c33ccdc5da6966815079a2379643930fde0f1a6c1c27",
+          "kind": "dom-observation",
+          "description": "filtered before"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-filtered-after.json",
+          "sha256": "dfec3a8e94ca8f2b76a2402c73e7b4404d9f1470c83274b72f489b7fa65c6708",
+          "kind": "dom-observation",
+          "description": "filtered after"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-all-after.json",
+          "sha256": "7313038987abd2101465bd22c5a2c2d6ac0f97f475bb90c182a9f26eb375801c",
+          "kind": "dom-observation",
+          "description": "all after"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-configuration-before.json",
+          "sha256": "6660d480a32db69304604ee2d83cf1fd6fd2cdb5860643a65a1091ffff79760d",
+          "kind": "dom-observation",
+          "description": "configuration before"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-configuration-after.json",
+          "sha256": "1de9ce548eed9f1db846d35b7964387b4cb85f834a722128aedf906c45cba9ef",
+          "kind": "dom-observation",
+          "description": "configuration after"
+        },
+        {
+          "path": "supporting/attempt-002/criterion-6-restored-baseline.json",
+          "sha256": "ab2129f1b597b0dbd6c38c7bdd9be50f8c6e809f3eeb7e8a0ec9f56ad1977235",
+          "kind": "dom-observation",
+          "description": "restored baseline"
+        }
+      ],
+      "steps_taken": [
+        "Opened GIS from Launcher and recorded all Beacon favourite controls and the group, profile and status settings.",
+        "Applied the name search. Recorded camera, scale, view and results before and after choosing Name (Z–A).",
+        "Reopened configuration to compare the filter values. Cleared the search and reconciled each favourite state, then restored Status order."
+      ],
+      "browserUrl": "https://o2intelligence-v4-dev.metricell.com/gis",
+      "browserName": "Google Chrome",
+      "browserVersion": "159.0.8154.108",
+      "testedAt": "2026-12-21T09:49:24.813Z",
+      "testedModule": "Beacons"
+    }
+  ],
+  "conciseReport": "The retry checked all six criteria in GIS Beacons. The default sort matched the two observed statuses and their within-status timestamp order. Alarming and Warning were absent from the 13-record fixture, leaving four-status precedence unverified. The two timestamp sorts, both name directions, filtered membership and ordering, and preservation checks passed for the observed set.",
+  "reportPath": "",
+  "evidenceFolder": ".agent-staging/handoff-TEST2-97-retry-attempt-002/screenshots",
+  "noOp": false,
+  "reason": "The current Beacons fixture did not include Alarming or Warning records. All six criteria have staged results.",
+  "historyAttempt": 2,
+  "recordedAt": "2026-12-21T09:50:18.965Z"
+}
